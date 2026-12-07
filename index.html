@@ -302,7 +302,7 @@ svg{display:block}
 .pv-stat span{font-size:11.5px;color:var(--mute)}
 .pv-stat b.warn{color:#fda4af}
 .next.big{margin-bottom:4px;background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(0,0,0,.2));border-color:rgba(167,139,250,.3)}
-.ptasks .tag{display:none}
+.ptasks .tag > span:not(.when){display:none !important}
 .notes{white-space:pre-wrap;font-size:15px;line-height:1.55;color:var(--soft);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:13px 15px;-webkit-user-select:text;user-select:text}
 .qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qlink{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
@@ -349,17 +349,110 @@ svg{display:block}
 .wbtn{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--v2);flex:none}
 .wbtn svg{width:18px;height:18px}
 
+/* ---------- Kalender ---------- */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h b{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--soft)}
+.cal-nav button svg{width:17px;height:17px}
+.cal-nav .prev svg{transform:rotate(180deg)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-wd{font-size:10.5px;color:var(--dim);font-weight:600;letter-spacing:.06em;padding-bottom:4px}
+.cal-d{position:relative;height:44px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft);transition:background .2s}
+.cal-d.out{color:#3a3750}
+.cal-d.today{color:var(--v3);font-weight:600}
+.cal-d.today::after{content:"";position:absolute;inset:3px;border-radius:11px;border:1px dashed rgba(167,139,250,.5)}
+.cal-d.sel{background:linear-gradient(135deg,var(--v),var(--vd));color:#fff;font-weight:600;box-shadow:0 0 18px var(--glow)}
+.cal-d.sel::after{display:none}
+.cal-dots{display:flex;gap:3px;height:4px}
+.cal-dots i{width:4px;height:4px;border-radius:50%;background:var(--v2)}
+.cal-dots i.dl{background:#fbbf24}.cal-dots i.gym{background:#93c5fd}.cal-dots i.done{background:#4a4760}
+.cal-d.sel .cal-dots i{background:#fff}
+.qday{display:flex;gap:8px;margin:14px 0 4px}
+.qday button{flex:1;text-align:center;height:38px;border-radius:12px;font-size:13.5px;font-weight:500;color:var(--mute);background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.qday button.on{color:#fff;background:rgba(139,92,246,.22);border-color:rgba(167,139,250,.45)}
+.dayhead{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin:26px 3px 12px}
+.dayhead h2{font-size:22px;line-height:1.25;font-weight:300;letter-spacing:-.025em}
+.dayhead h2 b{font-weight:600}
+.caladd{display:flex;gap:8px;margin-bottom:14px}
+.caladd .field{flex:1;min-width:0}
+.timein{width:92px;flex:none;text-align:center;padding:0 8px !important;color:var(--soft)}
+.timein::-webkit-date-and-time-value{text-align:center}
+.ev{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev-t{width:46px;flex:none;font-size:13.5px;font-weight:500;color:var(--v3);font-variant-numeric:tabular-nums}
+.ev-t.none{color:var(--dim)}
+.ev .tx{min-width:0}
+.ev.info .ev-ico{width:26px;height:26px;display:grid;place-items:center;flex:none}
+.ev.info .ev-ico svg{width:18px;height:18px;color:#fcd34d}
+.ev.info.gym .ev-ico svg{color:#93c5fd}
+.ev.info .plogo{--ls:26px}
+.tag.late{color:#fda4af}
+.tag .when{display:inline-flex;align-items:center;gap:4px}
+.tag .when svg{width:12px;height:12px}
+
+/* ---------- Finanzen ---------- */
+.fin-hero{padding:20px;overflow:hidden}
+.fin-hero::before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-110px;background:radial-gradient(circle,rgba(139,92,246,.25),transparent 68%);pointer-events:none}
+.saldo{font-size:44px;font-weight:200;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 16px}
+.saldo.neg{color:#fda4af}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.io div{padding:12px 13px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.io span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.io b{display:block;font-size:19px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.pos{color:#86efac}.neg2{color:#fda4af}
+.io i{width:7px;height:7px;border-radius:50%}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.fbtns .btn{height:50px;font-size:15px}
+.fbtns .btn.out{background:rgba(244,63,94,.12);border:1px solid rgba(251,113,133,.35);box-shadow:none;color:#fecdd3}
+.fbtns .btn.out svg{color:#fda4af}
+.areas{display:grid;gap:10px;margin-bottom:14px}
+.area{display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.043),rgba(255,255,255,.014));border:1px solid var(--line);width:100%}
+.area-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.area-ico svg{width:20px;height:20px}
+.area-ico img{width:42px;height:42px;border-radius:13px;object-fit:cover}
+.area .tx{flex:1;min-width:0}
+.area .tx b{display:block;font-size:16px;font-weight:500;white-space:nowrap}
+.area .tx small{white-space:nowrap}
+.area .tx small{font-size:12.5px;color:var(--mute)}
+.area .sum{text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.area .sum b{display:block;font-size:16px;font-weight:500}
+.area .sum small{font-size:11.5px;color:var(--mute)}
+.area.on{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 18%,transparent)}
+.quickcut{flex:none;height:34px;padding:0 10px;white-space:nowrap;border-radius:12px;background:color-mix(in srgb,var(--ac) 20%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:#fff;font-size:13px;font-weight:500}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .d{color:var(--mute);font-size:12.5px;width:46px;white-space:nowrap}
+.tbl .n{min-width:0}
+.tbl .n b{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.tbl .n small{font-size:11.5px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.tbl .n small i{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.tbl .a{text-align:right;white-space:nowrap;font-weight:500}
+.tbl th{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 4px 8px}
+.tbl th:last-child{text-align:right}
+.tbl tfoot td{border-top:1px solid rgba(255,255,255,.14);border-bottom:0;font-weight:500;padding-top:12px}
+.amount-in{width:100%;background:none;border:0;outline:none;text-align:center;font-size:52px !important;font-weight:200;letter-spacing:-.04em;height:76px;font-variant-numeric:tabular-nums}
+.amount-in::placeholder{color:#3a3750}
+.cur{text-align:center;color:var(--mute);font-size:13px;margin-top:-6px}
+.fixrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fixrow:last-child{border-bottom:0}
+.fixrow .tx small{display:block;font-size:12px;color:var(--mute)}
+.fixrow b{font-weight:500;font-variant-numeric:tabular-nums}
+.monthnav{display:flex;align-items:center;gap:6px}
+.monthnav span{font-size:14px;color:var(--soft);min-width:116px;text-align:center}
+
 /* ---------- Tabbar ---------- */
-#tabbar{position:fixed;z-index:50;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:calc(100% - 36px);max-width:400px;height:68px;display:flex;padding:7px;border-radius:27px;
+#tabbar{position:fixed;z-index:50;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:calc(100% - 24px);max-width:400px;height:68px;display:flex;padding:7px;border-radius:27px;
   background:rgba(20,17,30,.62);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
   border:1px solid rgba(255,255,255,.085);box-shadow:0 22px 50px rgba(0,0,0,.72),0 0 46px rgba(124,58,237,.13),inset 0 1px 0 rgba(255,255,255,.08);
   transition:transform .4s var(--ease),opacity .3s}
 body.kb #tabbar{transform:translate(-50%,160%);opacity:0}
-#tabind{position:absolute;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);border-radius:20px;
+#tabind{position:absolute;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/6);border-radius:18px;
   background:linear-gradient(180deg,rgba(139,92,246,.42),rgba(109,40,217,.2));border:1px solid rgba(167,139,250,.38);
   box-shadow:0 0 26px rgba(139,92,246,.38),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.3,1.25,.4,1)}
-.tab{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6c6884;font-size:10.5px;font-weight:500;letter-spacing:.02em;transition:color .3s}
-.tab svg{width:23px;height:23px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tab{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6c6884;font-size:10px;font-weight:500;letter-spacing:.02em;transition:color .3s}
+.tab svg{width:21px;height:21px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .tab.active{color:#fff}
 .tab.active svg{transform:translateY(-1px) scale(1.08)}
 
@@ -440,7 +533,9 @@ textarea.field{height:auto;min-height:120px;padding:13px 15px;resize:none;line-h
     <button class="tab" data-a="tab" data-id="home"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></button>
     <button class="tab" data-a="tab" data-id="gym"><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Gym</span></button>
     <button class="tab" data-a="tab" data-id="daily"><svg class="ico" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg><span>Alltag</span></button>
+    <button class="tab" data-a="tab" data-id="cal"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span>Kalender</span></button>
     <button class="tab" data-a="tab" data-id="projects"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Projekte</span></button>
+    <button class="tab" data-a="tab" data-id="fin"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16 14.5h2"/><path d="M6 6V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v1"/></svg><span>Finanzen</span></button>
   </nav>
 </div>
 <div id="sheets"></div>
@@ -499,6 +594,12 @@ const I = {
   minus:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
   pr:'<svg class="ico" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><path d="M6.5 7.5v9M17.5 16.5V9a3 3 0 0 0-3-3H11m2-2.5L10.5 6 13 8.5"/></svg>',
   rocket:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 4.5c3-1 5.5-1 5.5-1s0 2.5-1 5.5L13 14.5 9.5 11zM9.5 11 6 10.5 4 13l3.5 1M13 14.5l.5 3.5-2.5 2-1-3.5M6.5 17.5 4.5 19.5"/></svg>',
+  scissors:'<svg class="ico" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.6 8.4 20 18M8.6 15.6 20 6"/></svg>',
+  wallet:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16.5" height="11.5" rx="2.5"/><path d="M16 13.8h1.5"/></svg>',
+  arrowUp:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  arrowDown:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  download:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></svg>',
+  repeat:'<svg class="ico" viewBox="0 0 24 24"><path d="M17 3.5 20 6.5l-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5 4 17.5l3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></svg>',
   dumbbell:'<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
 };
 
@@ -522,7 +623,8 @@ const defaultLinks = name => { const m = DEFAULT_LINKS.find(([re]) => re.test(na
 function defaults(){
   const p = (name, color, repo) => ({ id: uid(), name, color, status:'aktiv', next:'', notes:'', link:'', repo: repo || '', logo: defaultLogo(name), deadline:'', links: defaultLinks(name) });
   return {
-    v:3, name:'Sam', weekGoal:4, waterGoal:8, water:{ d:'', n:0 },
+    v:4, name:'Sam', weekGoal:4, waterGoal:8, water:{ d:'', n:0 },
+    fin:[], fixed:[], cutPrice:15,
     todos:[{ id:uid(), text:'NYX zum Home-Bildschirm hinzufügen', done:false, focus:true, project:null, created:Date.now() }],
     supplements:[
       { id:uid(), name:'Kreatin', dose:'5 g', time:'m' },
@@ -560,6 +662,7 @@ function migrate(s){
     s.waterGoal = s.waterGoal || 8; s.water = s.water || { d:'', n:0 };
     s.v = 3;
   }
+  if (s.v < 4) { s.fin = s.fin || []; s.fixed = s.fixed || []; s.cutPrice = s.cutPrice || 15; s.v = 4; }
   /* Logos, die später dazukommen, automatisch setzen */
   (s.projects || []).forEach(p => { if (!p.logo) p.logo = defaultLogo(p.name); });
   return s;
@@ -578,7 +681,10 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 /* Abgeleitete Werte */
 const proj = id => S.projects.find(p => p.id === id);
 const pday = id => S.plan.find(d => d.id === id);
-const openTodos = () => S.todos.filter(t => !t.done).sort((a,b) => (b.focus?1:0) - (a.focus?1:0) || a.created - b.created);
+const dueNow = t => !t.date || t.date <= dkey();
+const openTodos = () => S.todos.filter(t => !t.done && dueNow(t)).sort((a,b) => (b.focus?1:0) - (a.focus?1:0) || (a.date && a.date < dkey() ? -1 : 0) - (b.date && b.date < dkey() ? -1 : 0) || (a.time || '99') .localeCompare(b.time || '99') || a.created - b.created);
+const dayTodos = k => S.todos.filter(t => t.date === k).sort((a,b) => (a.time || '99').localeCompare(b.time || '99') || a.created - b.created);
+const shortDay = k => { const d = kdate(k), n = daysBetween(dkey(), k); return n === 0 ? 'Heute' : n === 1 ? 'Morgen' : n === -1 ? 'Gestern' : d.toLocaleDateString('de-DE', { weekday:'short', day:'numeric', month:'short' }); };
 const doneToday = () => S.todos.filter(t => t.done && t.doneAt === dkey());
 const takenToday = () => (S.suppLog[dkey()] || []).filter(id => S.supplements.some(s => s.id === id));
 const projStats = id => { const t = S.todos.filter(x => x.project === id); const d = t.filter(x => x.done).length; return { total:t.length, done:d, open:t.length - d }; };
@@ -603,6 +709,27 @@ function waterRow(){
   return `<div class="water"><div class="drops">${Array.from({ length:g }, (_, i) => `<button class="drop ${i < n ? 'on' : ''}" data-a="water-set" data-id="${i + 1}" aria-label="${i + 1} Gläser">${I.drop}</button>`).join('')}</div>
     <button class="wbtn" data-a="water-add" aria-label="Glas hinzufügen">${I.plus}</button></div>`;
 }
+
+/* Finanzen */
+const AREAS = {
+  friseur:{ name:'Friseur', color:'#f472b6', icon:'scissors', in:['Haarschnitt','Bart','Trinkgeld','Sonstiges'], out:['Material','Werkzeug','Sonstiges'] },
+  bella:{ name:'Bella Pizza', color:'#fb7185', logo:'logos/bella-pizza.png', in:['Lohn','Trinkgeld','Bonus','Sonstiges'], out:['Fahrtkosten','Sonstiges'] },
+  privat:{ name:'Privat', color:'#a78bfa', icon:'wallet', in:['Geschenk','Verkauf','Sonstiges'], out:['Essen','Kleidung','Abo','Handy','Transport','Gym','Freizeit','Projekte','Sonstiges'] },
+};
+const eurS = n => (Math.round(n * 100) / 100).toLocaleString('de-DE', { maximumFractionDigits:2 }) + ' €';
+const r2 = n => Math.round(n * 100) / 100;
+const eur = n => (Math.round(n * 100) / 100).toLocaleString('de-DE', { style:'currency', currency:'EUR' });
+const mkey = d => dkey(d).slice(0, 7);
+const mlabel = mk => { const [y, m] = mk.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('de-DE', { month:'long', year:'numeric' }); };
+const fixedIn = mk => S.fixed.filter(f => (f.from || '0000-00') <= mk);
+function finMonth(mk, area){
+  const rows = S.fin.filter(e => e.date.slice(0, 7) === mk && (!area || e.area === area));
+  const fx = fixedIn(mk).filter(f => !area || f.area === area);
+  const inc = rows.filter(e => e.type === 'in').reduce((a,e) => a + e.amount, 0);
+  const out = rows.filter(e => e.type === 'out').reduce((a,e) => a + e.amount, 0) + fx.reduce((a,f) => a + f.amount, 0);
+  return { inc, out, saldo:inc - out, rows, fx, cuts: rows.filter(e => e.area === 'friseur' && e.type === 'in' && e.cat === 'Haarschnitt').length };
+}
+const areaIco = a => AREAS[a].logo ? `<img src="${AREAS[a].logo}" alt="">` : I[AREAS[a].icon];
 
 /* Gym-Logik: Plan, abhaken, Woche */
 const todayLog = () => S.gymLog.find(l => l.d === dkey());
@@ -774,6 +901,8 @@ function brief(){
   if (tl) s += 'Training heute: <b>erledigt</b>.';
   else if (sd) s += `Im Gym ist <b>${esc(sd.name)}</b>${sd.muscles ? ` (${esc(sd.muscles)})` : ''} dran.`;
   else s += 'Leg im Gym-Tab deinen Trainingsplan an.';
+  const tm = dayTodos(dkey(new Date(Date.now() + 864e5))).filter(t => !t.done).length;
+  if (tm) s += ` Für morgen ${tm > 1 ? 'sind' : 'ist'} <b>${tm} ${tm > 1 ? 'Einträge' : 'Eintrag'}</b> im Kalender.`;
   const due = S.projects.map(p => [p, dlInfo(p)]).filter(([,d]) => d && (d.soon || d.late)).sort((a,b) => a[1].n - b[1].n)[0];
   if (due) s += ` <b>${esc(due[0].name)}</b>: Deadline ${due[1].txt}.`;
   return s;
@@ -786,11 +915,13 @@ function ring(pct){
     <circle class="prog" cx="54" cy="54" r="46" fill="none" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-from)}" data-to="${C*(1-pct)}"/>
   </svg><div class="val"><div class="num">${Math.round(pct*100)}<small>%</small></div><div class="lbl">vom Tag</div></div></div>`;
 }
-function todoItem(t){
-  const p = t.project && proj(t.project);
+function todoItem(t, opt = {}){
+  const p = t.project && proj(t.project), late = !t.done && t.date && t.date < dkey();
+  const when = opt.noDate ? (t.time || '') : (t.date && (t.date !== dkey() || t.time)) ? [t.date === dkey() ? '' : shortDay(t.date), t.time].filter(Boolean).join(' · ') : '';
+  const meta = [when ? `<span class="when">${I.cal}${late ? 'überfällig · ' : ''}${esc(when)}</span>` : '', p ? `<span style="--pc:${p.color};display:inline-flex;align-items:center;gap:6px"><span class="pdot"></span>${esc(p.name)}</span>` : ''].filter(Boolean).join(' &nbsp;');
   return `<div class="todo ${t.done ? 'done' : ''}" id="t-${t.id}">
     <button class="chk" data-a="todo-t" data-id="${t.id}" aria-label="Erledigt">${I.check}</button>
-    <div class="tx" data-a="todo-o" data-id="${t.id}"><span class="t">${esc(t.text)}</span>${p ? `<span class="tag" style="--pc:${p.color}"><span class="pdot"></span>${esc(p.name)}</span>` : ''}</div>
+    <div class="tx" data-a="todo-o" data-id="${t.id}"><span class="t">${esc(t.text)}</span>${meta ? `<span class="tag ${late ? 'late' : ''}">${meta}</span>` : ''}</div>
     ${t.focus && !t.done ? `<span class="star">${I.star}</span>` : ''}
   </div>`;
 }
@@ -877,6 +1008,11 @@ const pages = {
       <div class="card-h" style="margin-bottom:8px"><span class="card-t">Wasser</span><span class="mini">${waterN()}/${S.waterGoal}</span></div>${waterRow()}
     </section>` : `<section class="card"><div class="card-h" style="margin-bottom:8px"><span class="card-t">Wasser</span><span class="mini">${waterN()}/${S.waterGoal}</span></div>${waterRow()}</section>`}
 
+    ${(() => { const F = finMonth(mkey(new Date())); return `<section class="card" data-a="tab" data-id="fin" role="button">
+      <div class="card-h"><span class="card-t">Finanzen · ${new Date().toLocaleDateString('de-DE', { month:'long' })}</span><span class="link">Öffnen</span></div>
+      <div class="io"><div><span><i style="background:#86efac"></i>Rein</span><b class="pos">${eur(F.inc)}</b></div><div><span><i style="background:#fda4af"></i>Raus</span><b class="neg2">${eur(F.out)}</b></div></div>
+      <p class="mini" style="margin-top:10px">Saldo <b class="${F.saldo >= 0 ? 'pos' : 'neg2'}" style="font-weight:500">${F.saldo > 0 ? '+' : ''}${eur(F.saldo)}</b>${F.cuts ? ` · ${F.cuts} Haarschnitt${F.cuts > 1 ? 'e' : ''}` : ''}</p></section>`; })()}
+
     <div class="sec-h"><span class="card-t">Projekte</span><button class="link" data-a="tab" data-id="projects">Alle</button></div>
     <div class="hscroll">${S.projects.map(p => { const st = projStats(p.id); return `
       <button class="card pmini" style="--pc:${p.color}" data-a="proj-o" data-id="${p.id}">
@@ -948,6 +1084,89 @@ const pages = {
     </section>`;
   },
 
+  cal(){
+    const sel = ui.calDay || dkey(), m = ui.calMonth || kdate(sel.slice(0, 8) + '01');
+    const first = new Date(m.getFullYear(), m.getMonth(), 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+    const cells = []; for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells.push(d); }
+    while (cells.length > 35 && cells.slice(-7).every(d => d.getMonth() !== m.getMonth())) cells.splice(-7);
+    const todayK = dkey(), tomorrowK = dkey(new Date(Date.now() + 864e5));
+    const items = dayTodos(sel), dls = S.projects.filter(p => p.deadline === sel), gl = S.gymLog.find(l => l.d === sel);
+    const sd = kdate(sel), undated = sel === todayK ? S.todos.filter(t => !t.done && !t.date).length : 0;
+    const dots = k => { const t = S.todos.filter(x => x.date === k), out = [];
+      if (t.some(x => !x.done)) out.push('<i></i>'); else if (t.length) out.push('<i class="done"></i>');
+      if (S.projects.some(p => p.deadline === k)) out.push('<i class="dl"></i>');
+      if (S.gymLog.some(l => l.d === k)) out.push('<i class="gym"></i>');
+      return out.join(''); };
+    return `
+    <div class="row-h"><h1 class="ptitle">Kalender</h1><button class="icon-btn" data-a="cal-today" aria-label="Heute">${I.cal}</button></div>
+    <p class="psub">${S.todos.filter(t => !t.done && t.date && t.date >= todayK).length} geplante Einträge</p>
+    <section class="card">
+      <div class="cal-h"><b>${m.toLocaleDateString('de-DE', { month:'long', year:'numeric' })}</b>
+        <div class="cal-nav"><button class="prev" data-a="cal-m" data-id="-1" aria-label="Vorheriger Monat">${I.chev}</button><button data-a="cal-m" data-id="1" aria-label="Nächster Monat">${I.chev}</button></div></div>
+      <div class="cal-grid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d => `<div class="cal-wd">${d}</div>`).join('')}
+        ${cells.map(d => { const k = dkey(d); return `<button class="cal-d ${d.getMonth() !== m.getMonth() ? 'out' : ''} ${k === todayK ? 'today' : ''} ${k === sel ? 'sel' : ''}" data-a="cal-day" data-id="${k}">${d.getDate()}<span class="cal-dots">${dots(k)}</span></button>`; }).join('')}</div>
+      <div class="qday"><button class="${sel === todayK ? 'on' : ''}" data-a="cal-day" data-id="${todayK}">Heute</button><button class="${sel === tomorrowK ? 'on' : ''}" data-a="cal-day" data-id="${tomorrowK}">Morgen</button>
+        <button data-a="cal-day" data-id="${dkey(new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 7))}">+1 Woche</button></div>
+    </section>
+
+    <div class="dayhead"><h2><b>${shortDay(sel)}</b>${['Heute','Morgen','Gestern'].includes(shortDay(sel)) ? ' · ' + sd.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long' }) : ''}</h2><span class="mini">${items.filter(t => !t.done).length} offen</span></div>
+    <div class="caladd"><input id="calIn" class="field" placeholder="Was steht an?" enterkeyhint="done" data-enter="cal-add" autocomplete="off"><input id="calTime" class="field timein" type="time"><button class="addbtn" data-a="cal-add" aria-label="Eintragen">${I.plus}</button></div>
+    <section class="card">
+      ${dls.map(p => `<div class="ev info">${plogo(p)}<div class="tx"><span class="t">Deadline: ${esc(p.name)}</span><span class="tag">${esc(p.next || 'Projekt-Deadline')}</span></div></div>`).join('')}
+      ${gl ? `<div class="ev info gym"><span class="ev-ico">${I.dumbbell}</span><div class="tx"><span class="t">Training erledigt</span><span class="tag">${esc((pday(gl.dayId) || {}).name || 'Training')}${pday(gl.dayId) && pday(gl.dayId).muscles ? ' · ' + esc(pday(gl.dayId).muscles) : ''}</span></div></div>` : ''}
+      ${items.map(t => `<div class="ev ${t.done ? 'done' : ''}" id="t-${t.id}"><span class="ev-t ${t.time ? '' : 'none'}">${t.time || '–'}</span>
+          <button class="chk" data-a="todo-t" data-id="${t.id}" aria-label="Erledigt">${I.check}</button>
+          <div class="tx" data-a="todo-o" data-id="${t.id}"><span class="t">${esc(t.text)}</span>${t.project && proj(t.project) ? `<span class="tag" style="--pc:${proj(t.project).color}"><span class="pdot"></span>${esc(proj(t.project).name)}</span>` : ''}</div></div>`).join('')}
+      ${!items.length && !dls.length && !gl ? `<div class="empty"><b>Nichts geplant.</b>Trag oben ein, was ${sel === tomorrowK ? 'morgen' : 'an dem Tag'} ansteht.</div>` : ''}
+    </section>
+    ${undated ? `<button class="toggle-done" data-a="tab" data-id="daily">${I.chev}Dazu ${undated} Aufgabe${undated > 1 ? 'n' : ''} ohne Datum in Alltag</button>` : ''}`;
+  },
+
+  fin(){
+    const mk = ui.finMonth || mkey(new Date()), M = finMonth(mk), cur = mk === mkey(new Date());
+    const fa = ui.finArea || '', rows = S.fin.filter(e => e.date.slice(0, 7) === mk && (!fa || e.area === fa)).sort((a,b) => b.date.localeCompare(a.date) || b.created - a.created);
+    const fxAll = fixedIn(mk), fxSum = fxAll.reduce((a,f) => a + f.amount, 0);
+    return `
+    <div class="row-h"><h1 class="ptitle">Finanzen</h1><button class="icon-btn" data-a="fin-export" aria-label="Als Excel exportieren">${I.download}</button></div>
+    <div class="row-h" style="margin:8px 0 20px"><span class="psub" style="margin:0">Monat</span>
+      <div class="monthnav"><button class="icon-sm" data-a="fin-m" data-id="-1" style="transform:rotate(180deg)">${I.chev}</button><span>${mlabel(mk)}</span><button class="icon-sm" data-a="fin-m" data-id="1">${I.chev}</button></div></div>
+
+    <section class="card fin-hero">
+      <span class="card-t">Saldo ${cur ? 'diesen Monat' : mlabel(mk)}</span>
+      <div class="saldo ${M.saldo < 0 ? 'neg' : ''}">${M.saldo > 0 ? '+' : ''}${eur(M.saldo)}</div>
+      <div class="io"><div><span><i style="background:#86efac"></i>Einnahmen</span><b class="pos">${eur(M.inc)}</b></div><div><span><i style="background:#fda4af"></i>Ausgaben</span><b class="neg2">${eur(M.out)}</b></div></div>
+    </section>
+    <div class="fbtns"><button class="btn" data-a="fin-new" data-id="in">${I.arrowDown}Einnahme</button><button class="btn out" data-a="fin-new" data-id="out">${I.arrowUp}Ausgabe</button></div>
+
+    <div class="sec-h" style="margin-top:6px"><span class="card-t">Bereiche</span>${fa ? `<button class="link" data-a="fin-area" data-id="">Alle zeigen</button>` : ''}</div>
+    <div class="areas">${Object.entries(AREAS).map(([k, a]) => { const x = finMonth(mk, k); return `
+      <div class="area ${fa === k ? 'on' : ''}" style="--ac:${a.color}" data-a="fin-area" data-id="${k}" role="button">
+        <span class="area-ico">${areaIco(k)}</span>
+        <div class="tx"><b>${a.name}</b><small>${k === 'friseur' ? `${x.cuts} Schnitt${x.cuts === 1 ? '' : 'e'}` : k === 'bella' ? 'Lohn & Trinkgeld' : 'Alltag & Fixkosten'}</small></div>
+        ${k === 'friseur' && cur ? `<button class="quickcut" data-a="fin-cut" aria-label="Haarschnitt eintragen">+${eur(S.cutPrice).replace(',00', '')}</button>` : ''}
+        <div class="sum"><b class="${x.saldo >= 0 ? 'pos' : 'neg2'}">${x.saldo > 0 ? '+' : ''}${eur(x.saldo)}</b><small>+${eurS(x.inc)} · −${eurS(x.out)}</small></div>
+      </div>`; }).join('')}</div>
+
+    <div class="sec-h"><span class="card-t">Buchungen${fa ? ' · ' + AREAS[fa].name : ''}</span><span class="mini">${rows.length}</span></div>
+    <section class="card">
+      ${rows.length ? `<table class="tbl"><thead><tr><th>Tag</th><th>Was</th><th>Betrag</th></tr></thead><tbody>
+        ${rows.map(e => `<tr data-a="fin-o" data-id="${e.id}" style="--ac:${AREAS[e.area].color}"><td class="d">${kdate(e.date).getDate()}.${kdate(e.date).getMonth() + 1}.</td>
+          <td class="n"><b>${esc(e.note || e.cat)}</b><small><i></i>${AREAS[e.area].name} · ${esc(e.cat)}</small></td>
+          <td class="a ${e.type === 'in' ? 'pos' : 'neg2'}">${e.type === 'in' ? '+' : '−'}${eur(e.amount)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td></td><td>Summe Buchungen</td><td class="a">${(() => { const v = rows.reduce((a,e) => a + (e.type === 'in' ? e.amount : -e.amount), 0); return `<span class="${v >= 0 ? 'pos' : 'neg2'}">${v > 0 ? '+' : ''}${eur(v)}</span>`; })()}</td></tr></tfoot></table>`
+      : `<div class="empty"><b>Noch keine Buchungen.</b>Tippe oben auf Einnahme oder Ausgabe.</div>`}
+    </section>
+
+    <div class="sec-h"><span class="card-t">Fixkosten · monatlich</span><button class="link" data-a="fix-new">Hinzufügen</button></div>
+    <section class="card">
+      ${fxAll.length ? fxAll.map(f => `<div class="fixrow" style="--ac:${AREAS[f.area].color}"><span class="area-ico" style="width:34px;height:34px;border-radius:11px">${I.repeat}</span>
+          <div class="tx" style="flex:1"><span>${esc(f.name)}</span><small>${AREAS[f.area].name}</small></div><b class="neg2">−${eur(f.amount)}</b>
+          <button class="icon-sm" data-a="fix-del" data-id="${f.id}" aria-label="Löschen">${I.x}</button></div>`).join('') + `<div class="fixrow" style="justify-content:space-between"><span class="mini">Summe pro Monat</span><b class="neg2">−${eur(fxSum)}</b></div>`
+      : `<div class="empty" style="padding:8px">Handy, Abos, Gym-Mitgliedschaft … werden jeden Monat automatisch abgezogen.</div>`}
+    </section>
+    <button class="btn ghost" data-a="fin-export">${I.download}Als Excel exportieren</button>`;
+  },
+
   projects(){
     const act = S.projects.filter(p => p.status === 'aktiv').length, open = S.projects.reduce((a,p) => a + projStats(p.id).open, 0);
     return `
@@ -966,8 +1185,8 @@ const pages = {
 
 /* =================== Rendering =================== */
 let tab = 'home';
-const ui = { showDone:false, homeDay:null, newTime:'m' };
-const TABS = ['home','gym','daily','projects'];
+const ui = { showDone:false, homeDay:null, newTime:'m', calDay:null, calMonth:null, finMonth:null, finArea:'' };
+const TABS = ['home','gym','daily','cal','projects','fin'];
 
 function renderView(animate){
   $('#view').innerHTML = `<div class="${animate ? 'anim' : ''}">${pages[tab]()}</div>`;
@@ -1032,6 +1251,9 @@ function todoSheet(id){
     const t = S.todos.find(x => x.id === id); if (!t) return '';
     return `<h3 class="sh-t">Aufgabe</h3>
       <input class="field" data-b="todo" data-id="${t.id}" value="${esc(t.text)}" autocomplete="off" style="margin-top:10px">
+      <span class="lbl">Wann</span>
+      <div class="qday" style="margin:0 0 8px">${[['', 'Ohne Datum'], [dkey(), 'Heute'], [dkey(new Date(Date.now() + 864e5)), 'Morgen']].map(([k, l]) => `<button class="${(t.date || '') === k ? 'on' : ''}" data-a="todo-day" data-id="${t.id}" data-d="${k}">${l}</button>`).join('')}</div>
+      <div class="caladd" style="margin:0"><input class="field" type="date" data-b="tododt" data-id="${t.id}" data-f="date" value="${esc(t.date || '')}"><input class="field timein" type="time" data-b="tododt" data-id="${t.id}" data-f="time" value="${esc(t.time || '')}"></div>
       <span class="lbl">Projekt</span>
       <div class="pchips"><button class="pchip ${!t.project ? 'on' : ''}" data-a="todo-p" data-id="${t.id}" data-p="">Keins</button>
         ${S.projects.map(p => `<button class="pchip ${t.project === p.id ? 'on' : ''}" style="--pc:${p.color}" data-a="todo-p" data-id="${t.id}" data-p="${p.id}"><span class="pdot"></span>${esc(p.name)}</button>`).join('')}</div>
@@ -1135,6 +1357,59 @@ function projSheet(id, isNew){
       <button class="txtbtn danger" data-a="proj-del" data-id="${p.id}" style="margin-top:8px">Projekt löschen</button></div>`;
   }});
 }
+function finSheet(id, type, area){
+  const e0 = id && S.fin.find(x => x.id === id);
+  const st = ui.finDraft = e0 ? { ...e0 } : { type, area: area || ui.finArea || 'privat', cat:'', amount:'', note:'', date:dkey() };
+  if (!st.cat) st.cat = AREAS[st.area][st.type][0];
+  openSheet({ focus: e0 ? null : '#finAmt', render(){
+    const d = ui.finDraft, A0 = AREAS[d.area];
+    return `<p class="sh-s" style="text-align:center;margin:0">${e0 ? 'Buchung bearbeiten' : d.type === 'in' ? 'Neue Einnahme' : 'Neue Ausgabe'}</p>
+      <input id="finAmt" class="amount-in ${d.type === 'in' ? 'pos' : 'neg2'}" inputmode="decimal" placeholder="0,00" value="${d.amount === '' ? '' : String(d.amount).replace('.', ',')}" data-b="fd" data-f="amount" autocomplete="off">
+      <p class="cur">Euro</p>
+      <div class="seg" style="margin-top:16px"><button class="${d.type === 'in' ? 'on' : ''}" data-a="fd-type" data-id="in">Einnahme</button><button class="${d.type === 'out' ? 'on' : ''}" data-a="fd-type" data-id="out">Ausgabe</button></div>
+      <span class="lbl">Bereich</span>
+      <div class="seg">${Object.entries(AREAS).map(([k, a]) => `<button class="${d.area === k ? 'on' : ''}" data-a="fd-area" data-id="${k}">${a.name}</button>`).join('')}</div>
+      <span class="lbl">Kategorie</span>
+      <div class="pchips">${A0[d.type].map(c => `<button class="pchip ${d.cat === c ? 'on' : ''}" data-a="fd-cat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <span class="lbl">Notiz</span>
+      <input class="field" data-b="fd" data-f="note" value="${esc(d.note)}" placeholder="${d.area === 'friseur' ? 'z. B. Ali – Fade' : d.area === 'bella' ? 'z. B. Lohn November' : 'z. B. Döner, Netflix …'}" autocomplete="off">
+      <span class="lbl">Datum</span>
+      <input class="field" type="date" data-b="fd" data-f="date" value="${esc(d.date)}">
+      <div style="margin-top:20px"><button class="btn" data-a="fd-save">${I.check}${e0 ? 'Speichern' : 'Eintragen'}</button>
+      ${e0 ? `<button class="txtbtn danger" data-a="fin-del" data-id="${e0.id}" style="margin-top:8px">Buchung löschen</button>` : ''}</div>`;
+  }});
+}
+function fixSheet(){
+  ui.fixDraft = { name:'', amount:'', area:'privat' };
+  openSheet({ focus:'#fxName', render(){ const d = ui.fixDraft; return `<h3 class="sh-t">Fixkosten</h3><p class="sh-s">Wird ab diesem Monat jeden Monat als Ausgabe gezählt.</p>
+    <input class="field" id="fxName" data-b="fx" data-f="name" value="${esc(d.name)}" placeholder="z. B. Handyvertrag" autocomplete="off" style="margin:10px 0">
+    <input class="field" data-b="fx" data-f="amount" value="${esc(d.amount)}" inputmode="decimal" placeholder="Betrag pro Monat, z. B. 19,99" autocomplete="off" style="margin-bottom:10px">
+    <div class="seg" style="margin-bottom:16px">${Object.entries(AREAS).map(([k, a]) => `<button class="${d.area === k ? 'on' : ''}" data-a="fx-area" data-id="${k}">${a.name}</button>`).join('')}</div>
+    <button class="btn" data-a="fx-save">${I.plus}Hinzufügen</button>`; } });
+}
+async function exportXlsx(){
+  toast('Excel wird erstellt…', 'download');
+  if (!window.XLSX) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'vendor/xlsx.full.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); })
+    .catch(() => { toast('Excel-Export konnte nicht geladen werden', 'x'); throw 0; });
+  const X = window.XLSX, wb = X.utils.book_new();
+  const months = [...new Set([...S.fin.map(e => e.date.slice(0, 7)), mkey(new Date())])].sort();
+  const ov = [['Monat', 'Bereich', 'Einnahmen €', 'Ausgaben €', 'Saldo €']];
+  months.forEach(mk => { Object.keys(AREAS).forEach(k => { const x = finMonth(mk, k); ov.push([mlabel(mk), AREAS[k].name, r2(x.inc), r2(x.out), r2(x.saldo)]); });
+    const t = finMonth(mk); ov.push([mlabel(mk), 'GESAMT', r2(t.inc), r2(t.out), r2(t.saldo)]); ov.push([]); });
+  const ws1 = X.utils.aoa_to_sheet(ov); ws1['!cols'] = [{ wch:18 }, { wch:14 }, { wch:14 }, { wch:14 }, { wch:12 }];
+  const bk = [['Datum', 'Art', 'Bereich', 'Kategorie', 'Notiz', 'Betrag €']].concat([...S.fin].sort((a,b) => a.date.localeCompare(b.date))
+    .map(e => [kdate(e.date), e.type === 'in' ? 'Einnahme' : 'Ausgabe', AREAS[e.area].name, e.cat, e.note || '', e.type === 'in' ? e.amount : -e.amount]));
+  const ws2 = X.utils.aoa_to_sheet(bk, { cellDates:true }); ws2['!cols'] = [{ wch:12 }, { wch:10 }, { wch:12 }, { wch:14 }, { wch:28 }, { wch:11 }];
+  if (bk.length > 1) ws2['!autofilter'] = { ref:`A1:F${bk.length}` };
+  const fx = [['Name', 'Bereich', 'Betrag pro Monat €', 'Seit']].concat(S.fixed.map(f => [f.name, AREAS[f.area].name, f.amount, f.from ? mlabel(f.from) : '']));
+  const ws3 = X.utils.aoa_to_sheet(fx); ws3['!cols'] = [{ wch:22 }, { wch:12 }, { wch:18 }, { wch:16 }];
+  [ws1, ws2, ws3].forEach(ws => { Object.keys(ws).forEach(k => { const c = ws[k]; if (c && c.t === 'n' && !/^[A]/.test(k)) c.z = '#,##0.00 "€"'; if (c && c.t === 'd') c.z = 'dd.mm.yyyy'; }); });
+  X.utils.book_append_sheet(wb, ws1, 'Übersicht'); X.utils.book_append_sheet(wb, ws2, 'Buchungen'); X.utils.book_append_sheet(wb, ws3, 'Fixkosten');
+  const name = `NYX Finanzen ${dkey()}.xlsx`, buf = X.write(wb, { bookType:'xlsx', type:'array', cellDates:true });
+  const blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  try { const f = new File([blob], name, { type:blob.type }); if (navigator.canShare && navigator.canShare({ files:[f] })) { await navigator.share({ files:[f], title:'NYX Finanzen' }); return; } } catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
 function settingsSheet(){
   openSheet({ render(){ const tok = ghToken(); return `<h3 class="sh-t">Einstellungen</h3>
     <span class="lbl">Dein Name</span>
@@ -1143,6 +1418,8 @@ function settingsSheet(){
     <div class="stepper"><button data-a="goal" data-id="-1">−</button><b>${S.weekGoal} Trainings</b><button data-a="goal" data-id="1">+</button></div>
     <span class="lbl">Trinkziel pro Tag</span>
     <div class="stepper"><button data-a="wgoal" data-id="-1">−</button><b>${S.waterGoal} Gläser</b><button data-a="wgoal" data-id="1">+</button></div>
+    <span class="lbl">Preis pro Haarschnitt (für „+ Schnitt“)</span>
+    <div class="stepper"><button data-a="cutp" data-id="-1">−</button><b>${eur(S.cutPrice)}</b><button data-a="cutp" data-id="1">+</button></div>
     <span class="lbl">GitHub-Token (optional)</span>
     <input class="field" type="password" data-change="ghtoken" value="${esc(tok)}" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="hint">Nur nötig, damit deine <b>Codespaces</b> und private Repos in den Projekten erscheinen. Der Token bleibt nur auf diesem Handy und wird nirgendwohin hochgeladen. Erstellen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained Token</a> mit Lese-Rechten für „Codespaces“ und „Contents“.${tok ? ' <b style="color:#a7f3d0">Token aktiv.</b>' : ''}</p>
@@ -1151,7 +1428,7 @@ function settingsSheet(){
     <button class="btn ghost" data-a="import">Backup laden</button>
     <input type="file" id="impFile" accept="application/json,.json" hidden>
     <div style="margin-top:18px"><button class="txtbtn danger" data-a="reset">Alles zurücksetzen</button></div>
-    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 3.0</p>`; } });
+    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 4.0</p>`; } });
 }
 
 /* =================== Aktionen =================== */
@@ -1178,6 +1455,37 @@ const A = {
   },
   'todo-o': id => todoSheet(id),
   'todo-p': (id, el) => { const t = S.todos.find(x => x.id === id); t.project = el.dataset.p || null; save(); refresh(); },
+  'fin-new': id => finSheet(null, id),
+  'fin-o': id => finSheet(id),
+  'fin-m': id => { const [y, m] = (ui.finMonth || mkey(new Date())).split('-').map(Number); ui.finMonth = mkey(new Date(y, m - 1 + +id, 1)); haptic(); renderView(false); },
+  'fin-area': id => { ui.finArea = ui.finArea === id ? '' : id; haptic(); renderView(false); },
+  'fin-cut': () => { S.fin.push({ id:uid(), type:'in', area:'friseur', cat:'Haarschnitt', amount:S.cutPrice, note:'', date:dkey(), created:Date.now() }); save(); haptic(); toast(`Haarschnitt +${eur(S.cutPrice)}`, 'scissors'); renderView(false); },
+  'fd-type': id => { const d = ui.finDraft; d.type = id; d.cat = AREAS[d.area][id][0]; refresh(); },
+  'fd-area': id => { const d = ui.finDraft; d.area = id; d.cat = AREAS[id][d.type][0]; refresh(); },
+  'fd-cat': id => { ui.finDraft.cat = id; refresh(); },
+  'fd-save': () => {
+    const d = ui.finDraft, amt = Math.abs(num(d.amount));
+    if (!amt) { nudge($('#finAmt')); return; }
+    const e = { id:d.id || uid(), type:d.type, area:d.area, cat:d.cat, amount:Math.round(amt * 100) / 100, note:(d.note || '').trim(), date:d.date || dkey(), created:d.created || Date.now() };
+    const i = S.fin.findIndex(x => x.id === e.id); i >= 0 ? (S.fin[i] = e) : S.fin.push(e);
+    save(); haptic(); closeSheet(); toast(`${e.type === 'in' ? 'Einnahme' : 'Ausgabe'} ${eur(e.amount)} gespeichert`, e.type === 'in' ? 'arrowDown' : 'arrowUp');
+  },
+  'fin-del': (id, el) => { if (!armed(el, 'Nochmal tippen zum Löschen')) return; S.fin = S.fin.filter(e => e.id !== id); save(); closeSheet(); toast('Buchung gelöscht'); },
+  'fix-new': () => fixSheet(),
+  'fx-area': id => { ui.fixDraft.area = id; refresh(); },
+  'fx-save': () => { const d = ui.fixDraft, a = Math.abs(num(d.amount)); if (!d.name.trim()) { nudge($('#fxName')); return; } if (!a) return toast('Betrag fehlt', 'x');
+    S.fixed.push({ id:uid(), name:d.name.trim(), amount:Math.round(a * 100) / 100, area:d.area, from:mkey(new Date()) }); save(); closeSheet(); toast('Fixkosten hinzugefügt', 'repeat'); },
+  'fix-del': (id, el) => { if (!armed(el)) return; S.fixed = S.fixed.filter(f => f.id !== id); save(); renderView(false); },
+  'fin-export': () => exportXlsx().catch(() => {}),
+  cutp: id => { S.cutPrice = Math.max(1, S.cutPrice + +id); save(); refresh(); },
+  'todo-day': (id, el) => { const t = S.todos.find(x => x.id === id); t.date = el.dataset.d || ''; if (!t.date) t.time = ''; save(); haptic(); refresh(); },
+  'cal-day': id => { ui.calDay = id; const d = kdate(id); ui.calMonth = new Date(d.getFullYear(), d.getMonth(), 1); haptic(); renderView(false); },
+  'cal-today': () => { ui.calDay = dkey(); ui.calMonth = null; renderView(false); },
+  'cal-m': id => { const m = ui.calMonth || kdate((ui.calDay || dkey()).slice(0, 8) + '01'); ui.calMonth = new Date(m.getFullYear(), m.getMonth() + +id, 1); haptic(); renderView(false); },
+  'cal-add': () => {
+    const i = $('#calIn'), tm = $('#calTime').value, k = ui.calDay || dkey();
+    if (addTodo(i.value, { date:k, time:tm })) { renderView(false); $('#calIn').focus(); toast(`Eingetragen für ${shortDay(k)}${tm ? ' · ' + tm : ''}`, 'cal'); } else nudge(i);
+  },
   'todo-f': id => { const t = S.todos.find(x => x.id === id); t.focus = !t.focus; save(); haptic(); refresh(); },
   'todo-del': (id, el) => { if (!armed(el, 'Nochmal tippen zum Löschen')) return; S.todos = S.todos.filter(x => x.id !== id); save(); closeSheet(); toast('Aufgabe gelöscht'); },
   'todo-add': () => { const i = $('#todoIn'); if (addTodo(i.value)) { renderView(false); $('#todoIn').focus(); toast('Aufgabe hinzugefügt'); } else nudge(i); },
@@ -1297,7 +1605,10 @@ document.addEventListener('keydown', e => {
 });
 const B = {
   todo: t => { const x = S.todos.find(y => y.id === t.dataset.id); if (x) { x.text = t.value; saveSoon(); renderView(false); } },
+  tododt: t => { const x = S.todos.find(y => y.id === t.dataset.id); if (x) { x[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
   proj: t => { const p = proj(t.dataset.id); if (p) { p[t.dataset.f] = t.dataset.f === 'repo' ? t.value.trim() : t.value; saveSoon(); if (t.dataset.f !== 'repo') renderView(false); } },
+  fd: t => { if (ui.finDraft) ui.finDraft[t.dataset.f] = t.value; },
+  fx: t => { if (ui.fixDraft) ui.fixDraft[t.dataset.f] = t.value; },
   plink: t => { const p = proj(t.dataset.id), l = p && p.links[+t.dataset.i]; if (l) { l[t.dataset.f] = t.value.trim(); saveSoon(); } },
   day: t => { const d = pday(t.dataset.id); if (d) { d[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
   dex: t => { const d = pday(t.dataset.id), e = d && d.ex[+t.dataset.i]; if (e) { e[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
