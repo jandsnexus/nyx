@@ -100,7 +100,7 @@ svg{display:block}
 .ring .num{font-size:32px;font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .ring .num small{font-size:15px;color:var(--mute);font-weight:400;margin-left:1px}
 .ring .lbl{font-size:10.5px;color:var(--mute);margin-top:0;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.hero-stats{flex:1;display:grid;gap:13px;z-index:1;min-width:0}
+.hero-stats{flex:1;display:grid;gap:10px;z-index:1;min-width:0}
 .hs{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--mute);margin-bottom:7px}
 .hs b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
 .qadd{display:flex;align-items:center;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
@@ -283,6 +283,72 @@ svg{display:block}
 .ghload{font-size:13.5px;color:var(--mute);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.45}}
 
+/* ---------- Logos & Projekt-Ansicht ---------- */
+.plogo{--ls:44px;width:var(--ls);height:var(--ls);border-radius:calc(var(--ls) * .28);object-fit:cover;flex:none;background:#111;display:block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 10px 26px -10px var(--pc,#8b5cf6)}
+.plogo.mono{display:grid;place-items:center;background:linear-gradient(135deg,var(--pc),#1a1626);color:#fff;font-weight:600;font-size:calc(var(--ls) * .36);letter-spacing:-.02em}
+.plogo.s{--ls:34px}.plogo.l{--ls:76px}
+.pv-hero{display:flex;align-items:center;gap:16px;margin:2px 0 16px}
+.pv-hero h2{font-size:30px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.pv-sub{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.pv-sub svg{width:13px;height:13px;color:var(--v2)}
+.pv-actions{display:flex;gap:8px;margin-bottom:14px}
+.pvbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:14px;font-weight:500}
+.pvbtn svg{width:16px;height:16px;color:var(--v2)}
+.pvbtn.v{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.42)}
+.pv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pv-stat{padding:12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+.pv-stat b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.pv-stat span{font-size:11.5px;color:var(--mute)}
+.pv-stat b.warn{color:#fda4af}
+.next.big{margin-bottom:4px;background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(0,0,0,.2));border-color:rgba(167,139,250,.3)}
+.ptasks .tag{display:none}
+.notes{white-space:pre-wrap;font-size:15px;line-height:1.55;color:var(--soft);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:13px 15px;-webkit-user-select:text;user-select:text}
+.qlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qlink{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+.qlink i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(139,92,246,.15);color:var(--v3);flex:none}
+.qlink i svg{width:16px;height:16px}
+.qlink div{min-width:0}
+.qlink b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qlink span{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow{display:grid;grid-template-columns:.8fr 1.4fr 34px;gap:8px;margin-bottom:8px;align-items:center}
+.lrow .field{height:46px;font-size:15px !important;padding:0 12px}
+.logo-edit{display:flex;align-items:center;gap:14px}
+.logo-edit .btns{display:flex;flex-direction:column;gap:8px;flex:1}
+.logo-edit .btn{height:44px;font-size:14px}
+.dl-chip{font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(251,191,36,.12);color:#fcd34d;white-space:nowrap}
+.dl-chip.late{background:rgba(244,63,94,.16);color:#fda4af}
+.act{display:flex;align-items:flex-end;gap:3px;height:46px;margin:4px 0 6px}
+.act i{flex:1;border-radius:3px;background:rgba(255,255,255,.07);min-height:3px}
+.act i.on{background:linear-gradient(180deg,var(--v3),var(--vd));box-shadow:0 0 8px rgba(167,139,250,.35)}
+.act-l{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.gh-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.gh-sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.gh-sec-h svg{width:15px;height:15px;color:var(--v2)}
+.gh-sec-h span{display:flex;align-items:center;gap:7px}
+.gh-sec-h b{font-weight:500;letter-spacing:0;text-transform:none;font-size:12.5px;color:var(--soft)}
+.langbar{display:flex;height:7px;border-radius:7px;overflow:hidden;gap:2px;margin-bottom:9px}
+.langbar i{display:block;height:100%}
+.langs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--soft)}
+.langs span{display:inline-flex;align-items:center;gap:6px}
+.langs span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lc)}
+.deploy{display:flex;align-items:center;gap:10px;font-size:14px}
+.csdot.bad{background:#f43f5e;box-shadow:0 0 9px #f43f5e}
+.csdot.wait{background:#fbbf24;box-shadow:0 0 9px #fbbf24}
+.deploy div{flex:1;min-width:0}
+.deploy span{display:block;font-size:12px;color:var(--mute)}
+.deploy svg{width:14px;height:14px;color:var(--dim)}
+.pr-row{display:flex;gap:10px;padding:7px 0;font-size:14px;align-items:baseline}
+.pr-row span{font-size:12px;color:var(--mute);font-family:ui-monospace,Menlo,monospace;flex:none}
+.water{display:flex;align-items:center;gap:10px}
+.drops{display:flex;gap:4px;flex:1}
+.drop{flex:1;max-width:28px;height:32px;color:#26233a;transition:color .25s,filter .25s,transform .2s}
+.drop:active{transform:scale(.9)}
+.drop svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.drop.on{color:#93c5fd;filter:drop-shadow(0 0 6px rgba(147,197,253,.55))}
+.wbtn{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--v2);flex:none}
+.wbtn svg{width:18px;height:18px}
+
 /* ---------- Tabbar ---------- */
 #tabbar{position:fixed;z-index:50;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:calc(100% - 36px);max-width:400px;height:68px;display:flex;padding:7px;border-radius:27px;
   background:rgba(20,17,30,.62);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
@@ -420,6 +486,19 @@ const I = {
   code:'<svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
   ext:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   refresh:'<svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>',
+  pencil:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z M13.5 6.5l4 4"/></svg>',
+  globe:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.5 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.5-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg>',
+  shield:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  tri:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 4.5 20.5 19h-17z"/></svg>',
+  card:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>',
+  cam:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>',
+  music:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.4 4.2 5 4.5"/></svg>',
+  cal:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  image:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+  drop:'<svg viewBox="0 0 24 30"><path d="M12 1.5C8 8 3 13.5 3 19.5a9 9 0 0 0 18 0C21 13.5 16 8 12 1.5z"/></svg>',
+  minus:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  pr:'<svg class="ico" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><path d="M6.5 7.5v9M17.5 16.5V9a3 3 0 0 0-3-3H11m2-2.5L10.5 6 13 8.5"/></svg>',
+  rocket:'<svg class="ico" viewBox="0 0 24 24"><path d="M14 4.5c3-1 5.5-1 5.5-1s0 2.5-1 5.5L13 14.5 9.5 11zM9.5 11 6 10.5 4 13l3.5 1M13 14.5l.5 3.5-2.5 2-1-3.5M6.5 17.5 4.5 19.5"/></svg>',
   dumbbell:'<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
 };
 
@@ -431,10 +510,19 @@ const STIME = { m:['Morgens', 'sunrise'], n:['Mittags', 'sun'], a:['Abends', 'mo
 const normRepo = s => String(s || '').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').slice(0, 2).join('/');
 const validRepo = r => /^[\w.-]+\/[\w.-]+$/.test(r);
 
+const LOGOS = [[/bella/i,'logos/bella-pizza.png'],[/humanit/i,'logos/humanity-bridge.png'],[/web[sz]+o/i,'logos/webzo-systems.png'],[/par?lix/i,'logos/parlix.png']];
+const LOGO_FILES = ['logos/bella-pizza.png','logos/humanity-bridge.png','logos/webzo-systems.png','logos/parlix.png'];
+const defaultLogo = name => { const m = LOGOS.find(([re]) => re.test(name || '')); return m && LOGO_FILES.includes(m[1]) ? m[1] : ''; };
+const L = (label, url) => ({ label, url });
+const DEFAULT_LINKS = [
+  [/bella/i, [L('Website','https://www.bellapizza-baldham.com'), L('Admin','https://www.bellapizza-baldham.com/admin.html'), L('Firebase','https://console.firebase.google.com/project/bella-pizza-78df6'), L('Vercel','https://vercel.com/dashboard'), L('Stripe','https://dashboard.stripe.com')]],
+  [/humanit/i, [L('Website','https://jandsnexus.github.io/HumantiyBridge/'), L('Instagram','https://www.instagram.com/humantiybridge'), L('TikTok','https://www.tiktok.com/@humantiybridge')]],
+];
+const defaultLinks = name => { const m = DEFAULT_LINKS.find(([re]) => re.test(name || '')); return m ? m[1].map(x => ({ ...x })) : []; };
 function defaults(){
-  const p = (name, color, repo) => ({ id: uid(), name, color, status:'aktiv', next:'', notes:'', link:'', repo: repo || '' });
+  const p = (name, color, repo) => ({ id: uid(), name, color, status:'aktiv', next:'', notes:'', link:'', repo: repo || '', logo: defaultLogo(name), deadline:'', links: defaultLinks(name) });
   return {
-    v:2, name:'Sam', weekGoal:4,
+    v:3, name:'Sam', weekGoal:4, waterGoal:8, water:{ d:'', n:0 },
     todos:[{ id:uid(), text:'NYX zum Home-Bildschirm hinzufügen', done:false, focus:true, project:null, created:Date.now() }],
     supplements:[
       { id:uid(), name:'Kreatin', dose:'5 g', time:'m' },
@@ -447,7 +535,7 @@ function defaults(){
     projects:[
       p('Bella Pizza', '#fb7185', 'jandsnexus/bella-pizza'),
       p('Humanity Bridge', '#60a5fa', 'jandsnexus/HumantiyBridge'),
-      p('WebSo Systems', '#a78bfa'),
+      p('Webzo Systems', '#a78bfa'),
       p('Parlix', '#34d399', 'jandsnexus/parlix'),
     ],
   };
@@ -462,6 +550,18 @@ function migrate(s){
     });
     s.v = 2;
   }
+  if (s.v < 3) {
+    (s.projects || []).forEach(p => {
+      if (/^web\s?so\b/i.test(p.name)) p.name = p.name.replace(/^web\s?so/i, 'Webzo');
+      if (p.logo === undefined) p.logo = defaultLogo(p.name);
+      if (!Array.isArray(p.links)) p.links = defaultLinks(p.name);
+      if (p.deadline === undefined) p.deadline = '';
+    });
+    s.waterGoal = s.waterGoal || 8; s.water = s.water || { d:'', n:0 };
+    s.v = 3;
+  }
+  /* Logos, die später dazukommen, automatisch setzen */
+  (s.projects || []).forEach(p => { if (!p.logo) p.logo = defaultLogo(p.name); });
   return s;
 }
 function load(){
@@ -482,6 +582,27 @@ const openTodos = () => S.todos.filter(t => !t.done).sort((a,b) => (b.focus?1:0)
 const doneToday = () => S.todos.filter(t => t.done && t.doneAt === dkey());
 const takenToday = () => (S.suppLog[dkey()] || []).filter(id => S.supplements.some(s => s.id === id));
 const projStats = id => { const t = S.todos.filter(x => x.project === id); const d = t.filter(x => x.done).length; return { total:t.length, done:d, open:t.length - d }; };
+
+/* Projekte: Logo, Deadline, Links */
+const initials = n => (n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const plogo = (p, cls = '') => p.logo ? `<img class="plogo ${cls}" src="${esc(p.logo)}" alt="" style="--pc:${p.color}">` : `<span class="plogo mono ${cls}" style="--pc:${p.color}">${esc(initials(p.name))}</span>`;
+function dlInfo(p){
+  if (!p.deadline) return null; const n = daysBetween(dkey(), p.deadline);
+  return { n, txt: n === 0 ? 'heute fällig' : n === 1 ? 'morgen' : n > 1 ? `in ${n} Tagen` : `${-n} T. überfällig`, late: n < 0, soon: n >= 0 && n <= 7 };
+}
+const fixUrl = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+const host = u => { try { return new URL(fixUrl(u)).host.replace(/^www\./, ''); } catch(e){ return u; } };
+function linkIcon(l){
+  const s = (l.label + ' ' + l.url).toLowerCase();
+  return s.includes('firebase') ? I.flame : s.includes('vercel') ? I.tri : s.includes('stripe') ? I.card : s.includes('insta') ? I.cam : s.includes('tiktok') ? I.music
+    : s.includes('admin') ? I.shield : s.includes('github') ? I.branch : I.globe;
+}
+const waterN = () => S.water && S.water.d === dkey() ? S.water.n : 0;
+function waterRow(){
+  const n = waterN(), g = S.waterGoal;
+  return `<div class="water"><div class="drops">${Array.from({ length:g }, (_, i) => `<button class="drop ${i < n ? 'on' : ''}" data-a="water-set" data-id="${i + 1}" aria-label="${i + 1} Gläser">${I.drop}</button>`).join('')}</div>
+    <button class="wbtn" data-a="water-add" aria-label="Glas hinzufügen">${I.plus}</button></div>`;
+}
 
 /* Gym-Logik: Plan, abhaken, Woche */
 const todayLog = () => S.gymLog.find(l => l.d === dkey());
@@ -540,10 +661,38 @@ function ghLoad(repo, force){
   if (inflight[repo]) return; inflight[repo] = 1;
   Promise.all([ghFetch(`/repos/${repo}`), ghFetch(`/repos/${repo}/commits?per_page=3`).catch(() => [])]).then(([r, cm]) => {
     GH[repo] = { t:Date.now(), ok:1,
-      info:{ name:r.full_name, lang:r.language, pushed:r.pushed_at, branch:r.default_branch, issues:r.open_issues_count, priv:r.private, url:r.html_url },
+      info:{ name:r.full_name, lang:r.language, pushed:r.pushed_at, branch:r.default_branch, issues:r.open_issues_count, priv:r.private, url:r.html_url,
+        stars:r.stargazers_count, forks:r.forks_count, desc:r.description || '',
+        home: r.homepage || (r.has_pages ? `https://${r.owner.login.toLowerCase()}.github.io/${r.name}/` : '') },
       commits:(Array.isArray(cm) ? cm : []).map(c => ({ msg:c.commit.message.split('\n')[0], date:c.commit.author && c.commit.author.date, sha:c.sha.slice(0,7), url:c.html_url })) };
   }).catch(e => { GH[repo] = { t:Date.now(), ok:0, err:e.message }; })
     .finally(() => { delete inflight[repo]; saveGH(); paintGH(); });
+}
+const LANGC = { JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#8b5cf6', Python:'#3572A5', Shell:'#89e051', Vue:'#41b883', Svelte:'#ff3e00', Dart:'#00B4AB', Swift:'#F05138', Kotlin:'#A97BFF' };
+function ghDetail(repo, force){
+  if (!validRepo(repo)) return; const k = 'd:' + repo, c = GH[k];
+  if (!force && c && Date.now() - c.t < (c.ok ? 6e5 : 12e4)) return;
+  if (inflight[k]) return; inflight[k] = 1;
+  const since = new Date(Date.now() - 14 * 864e5).toISOString();
+  Promise.all([
+    ghFetch(`/repos/${repo}/commits?since=${since}&per_page=100`).catch(() => []),
+    ghFetch(`/repos/${repo}/languages`).catch(() => ({})),
+    ghFetch(`/repos/${repo}/pulls?state=open&per_page=5`).catch(() => []),
+    ghFetch(`/repos/${repo}/deployments?per_page=1`).then(d => d && d[0] ? ghFetch(`/repos/${repo}/deployments/${d[0].id}/statuses?per_page=1`).then(st => ({ env:d[0].environment, at:d[0].created_at, st:st[0] || null })) : null).catch(() => null),
+  ]).then(async ([cm, langs, prs, dep]) => {
+    cm = Array.isArray(cm) ? cm : [];
+    let latest = cm.slice(0, 5);
+    if (!latest.length) latest = await ghFetch(`/repos/${repo}/commits?per_page=5`).catch(() => []);
+    const days = Array(14).fill(0), today = kdate(dkey());
+    cm.forEach(c => { const d = c.commit.author && c.commit.author.date; if (!d) return; const i = 13 - Math.round((today - kdate(dkey(new Date(d)))) / 864e5); if (i >= 0 && i < 14) days[i]++; });
+    const tot = Object.values(langs || {}).reduce((a,b) => a + b, 0);
+    GH[k] = { t:Date.now(), ok:1, days, n14:cm.length,
+      commits:latest.map(c => ({ msg:c.commit.message.split('\n')[0], date:c.commit.author && c.commit.author.date, sha:c.sha.slice(0,7), url:c.html_url, who:(c.author && c.author.login) || (c.commit.author && c.commit.author.name) || '' })),
+      langs: tot ? Object.entries(langs).map(([n,v]) => ({ n, p:v / tot * 100 })).filter(l => l.p >= 1).slice(0, 5) : [],
+      prs:(Array.isArray(prs) ? prs : []).map(x => ({ n:x.number, title:x.title, url:x.html_url, at:x.created_at })),
+      dep: dep ? { env:dep.env, at:(dep.st && dep.st.created_at) || dep.at, state:dep.st ? dep.st.state : 'pending', url:(dep.st && (dep.st.environment_url || dep.st.target_url)) || '' } : null };
+  }).catch(e => { GH[k] = { t:Date.now(), ok:0, err:e.message }; })
+    .finally(() => { delete inflight[k]; saveGH(); paintGH(); });
 }
 function csLoad(force){
   if (!ghToken()) return; const c = GH._cs;
@@ -563,18 +712,37 @@ function ghMini(repo){
   return `${I.branch}<span>Push ${relTime(c.info.pushed)}${c.info.lang ? ' · ' + esc(c.info.lang) : ''}</span>${run ? '<span class="live-dot"></span><span>Codespace läuft</span>' : ''}`;
 }
 function ghFull(repo){
-  if (!repo) return `<p class="ghhint">Trag oben dein Repo ein (z. B. <b>jandsnexus/bella-pizza</b>), dann siehst du hier die letzten Commits und deine Codespaces.</p>`;
+  if (!repo) return `<p class="ghhint">Kein Repo verknüpft. Unter <b>Bearbeiten</b> kannst du eins eintragen (z. B. jandsnexus/bella-pizza).</p>`;
   if (!validRepo(repo)) return `<p class="ghhint">Format: <b>besitzer/repo</b> oder der GitHub-Link.</p>`;
-  const c = GH[repo];
+  const c = GH[repo], d = GH['d:' + repo];
   if (!c) return `<div class="ghload">Lade GitHub…</div>`;
-  if (!c.ok) return `<p class="ghhint">${c.err === '404' ? 'Repo nicht gefunden. Wenn es privat ist: GitHub-Token in den Einstellungen hinterlegen.' : c.err === '403' ? 'GitHub-Limit erreicht – in ein paar Minuten klappt es wieder.' : 'GitHub gerade nicht erreichbar.'}</p>
+  if (!c.ok) return `<p class="ghhint">${c.err === '404' ? 'Repo nicht gefunden. Wenn es privat ist: GitHub-Token in den Einstellungen hinterlegen.' : c.err === '403' ? 'GitHub-Limit erreicht (60 Abrufe pro Stunde ohne Token). Mit Token in den Einstellungen gibt es kein Limit.' : 'GitHub gerade nicht erreichbar.'}</p>
     <div class="gh-btns"><button class="ghbtn" data-a="gh-refresh" data-id="${esc(repo)}">Nochmal versuchen</button></div>`;
   const i = c.info;
+  const dayLbl = n => { const x = new Date(); x.setDate(x.getDate() - n); return `${x.getDate()}.${x.getMonth() + 1}.`; };
+  let det = '<div class="ghload" style="margin-top:12px">Lade Aktivität…</div>';
+  if (d && d.ok) {
+    const mx = Math.max(1, ...d.days);
+    const dep = d.dep, depCls = !dep ? '' : dep.state === 'success' ? 'on' : /fail|error/.test(dep.state) ? 'bad' : 'wait';
+    const depTxt = !dep ? '' : dep.state === 'success' ? 'Erfolgreich' : /fail|error/.test(dep.state) ? 'Fehlgeschlagen' : dep.state === 'inactive' ? 'Ersetzt' : 'Läuft…';
+    det = `<div class="gh-sec"><div class="gh-sec-h"><span>Aktivität · 14 Tage</span><b>${d.n14 >= 100 ? '100+' : d.n14} Commit${d.n14 === 1 ? '' : 's'}</b></div>
+        <div class="act">${d.days.map(v => `<i class="${v ? 'on' : ''}" style="height:${v ? Math.max(14, v / mx * 100) : 6}%"></i>`).join('')}</div>
+        <div class="act-l"><span>${dayLbl(13)}</span><span>heute</span></div></div>
+      ${dep ? `<div class="gh-sec"><div class="gh-sec-h"><span>${I.rocket}Deployment</span></div>
+        ${dep.url ? `<a class="deploy" href="${esc(dep.url)}" target="_blank" rel="noopener">` : '<div class="deploy">'}<span class="csdot ${depCls}"></span><div>${depTxt}<span>${esc(dep.env || '')} · ${relTime(dep.at)}</span></div>${dep.url ? I.ext + '</a>' : '</div>'}</div>` : ''}
+      ${d.langs.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Sprachen</span></div>
+        <div class="langbar">${d.langs.map(l => `<i style="width:${l.p}%;background:${LANGC[l.n] || '#a78bfa'}"></i>`).join('')}</div>
+        <div class="langs">${d.langs.map(l => `<span style="--lc:${LANGC[l.n] || '#a78bfa'}">${esc(l.n)} ${Math.round(l.p)}%</span>`).join('')}</div></div>` : ''}
+      <div class="gh-sec"><div class="gh-sec-h"><span>${I.pr}Pull Requests</span><b>${d.prs.length ? d.prs.length + ' offen' : 'keine offen'}</b></div>
+        ${d.prs.map(x => `<a class="pr-row" href="${esc(x.url)}" target="_blank" rel="noopener"><span>#${x.n}</span>${esc(x.title)}</a>`).join('')}</div>
+      ${d.commits.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Letzte Commits</span></div><div class="commits" style="margin:0">${d.commits.map(m => `<a class="cm" href="${esc(m.url)}" target="_blank" rel="noopener"><i></i><div><p>${esc(m.msg)}</p><span>${m.sha} · ${relTime(m.date)}${m.who ? ' · ' + esc(m.who) : ''}</span></div></a>`).join('')}</div></div>` : ''}`;
+  } else if (d && !d.ok) det = '';
   return `<div class="gh-top"><a class="gh-name" href="${esc(i.url)}" target="_blank" rel="noopener">${I.branch}<span>${esc(i.name)}</span>${I.ext}</a>
       <button class="icon-sm" data-a="gh-refresh" data-id="${esc(repo)}" aria-label="Aktualisieren">${I.refresh}</button></div>
-    <div class="gh-meta"><span>Push ${relTime(i.pushed)}</span>${i.lang ? `<span>${esc(i.lang)}</span>` : ''}<span>${esc(i.branch)}</span>${i.priv ? '<span>Privat</span>' : ''}${i.issues ? `<span>${i.issues} offene Issues</span>` : ''}</div>
-    ${c.commits.length ? `<div class="commits">${c.commits.map(m => `<a class="cm" href="${esc(m.url)}" target="_blank" rel="noopener"><i></i><div><p>${esc(m.msg)}</p><span>${m.sha} · ${relTime(m.date)}</span></div></a>`).join('')}</div>` : ''}
-    <div class="cs-h">${I.code}Codespaces</div>${csBlock(repo)}`;
+    ${i.desc ? `<p class="ghhint" style="margin-top:6px">${esc(i.desc)}</p>` : ''}
+    <div class="gh-meta"><span>Push ${relTime(i.pushed)}</span>${i.lang ? `<span>${esc(i.lang)}</span>` : ''}<span>${esc(i.branch)}</span>${i.priv ? '<span>Privat</span>' : ''}${i.issues ? `<span>${i.issues} Issues/PRs</span>` : ''}${i.stars ? `<span>★ ${i.stars}</span>` : ''}</div>
+    ${det}
+    <div class="gh-sec"><div class="gh-sec-h"><span>${I.code}Codespaces</span></div>${csBlock(repo)}</div>`;
 }
 function csBlock(repo){
   const newBtn = `<a class="ghbtn v" href="https://codespaces.new/${esc(repo)}" target="_blank" rel="noopener">Neuer Codespace</a>`;
@@ -593,7 +761,7 @@ function paintGH(){
 }
 function ghKick(){
   const els = document.querySelectorAll('[data-gh]'); if (!els.length) return;
-  els.forEach(el => ghLoad(el.dataset.gh)); csLoad();
+  els.forEach(el => { ghLoad(el.dataset.gh); if (el.dataset.mode !== 'mini') ghDetail(el.dataset.gh); }); csLoad();
 }
 
 /* =================== UI-Bausteine =================== */
@@ -606,6 +774,8 @@ function brief(){
   if (tl) s += 'Training heute: <b>erledigt</b>.';
   else if (sd) s += `Im Gym ist <b>${esc(sd.name)}</b>${sd.muscles ? ` (${esc(sd.muscles)})` : ''} dran.`;
   else s += 'Leg im Gym-Tab deinen Trainingsplan an.';
+  const due = S.projects.map(p => [p, dlInfo(p)]).filter(([,d]) => d && (d.soon || d.late)).sort((a,b) => a[1].n - b[1].n)[0];
+  if (due) s += ` <b>${esc(due[0].name)}</b>: Deadline ${due[1].txt}.`;
   return s;
 }
 function ring(pct){
@@ -662,7 +832,7 @@ function chart(pts){
 const pages = {
   home(){
     const o = openTodos(), dt = doneToday(), sT = S.supplements.length, tk = takenToday(), sD = tk.length;
-    const total = o.length + dt.length + sT, pct = total ? (dt.length + sD) / total : 0;
+    const wf = Math.min(1, waterN() / S.waterGoal), total = o.length + dt.length + sT + 1, pct = (dt.length + sD + wf) / total;
     const wk = weekLogs().length, pc = (a, b) => b ? Math.min(100, a / b * 100) : 0;
     const sug = suggestedDay(), day = (ui.homeDay && pday(ui.homeDay)) || sug, tl = todayLog();
     return `
@@ -677,6 +847,7 @@ const pages = {
       <div class="hero-stats">
         <button data-a="tab" data-id="daily" style="text-align:left"><div class="hs"><span>Aufgaben</span><b>${dt.length}/${o.length + dt.length}</b></div><div class="bar"><i style="width:${pc(dt.length, o.length + dt.length)}%"></i></div></button>
         <button data-a="tab" data-id="daily" style="text-align:left"><div class="hs"><span>Supplements</span><b>${sD}/${sT}</b></div><div class="bar"><i style="width:${pc(sD, sT)}%"></i></div></button>
+        <button data-a="water-add" style="text-align:left"><div class="hs"><span>Wasser</span><b>${waterN()}/${S.waterGoal}</b></div><div class="bar"><i style="width:${wf * 100}%"></i></div></button>
         <button data-a="tab" data-id="gym" style="text-align:left"><div class="hs"><span>Training · Woche</span><b>${wk}/${S.weekGoal}</b></div><div class="bar"><i style="width:${pc(wk, S.weekGoal)}%"></i></div></button>
       </div>
     </section>
@@ -702,12 +873,14 @@ const pages = {
     ${sT ? `<section class="card">
       <div class="card-h"><span class="card-t">Supplements</span><button class="link" data-a="tab" data-id="daily">${sD}/${sT}</button></div>
       <div class="supps">${S.supplements.map(s => `<button class="chip ${tk.includes(s.id) ? 'on' : ''}" data-a="supp-t" data-id="${s.id}"><span class="dot"></span>${esc(s.name)}</button>`).join('')}</div>
-    </section>` : ''}
+      <div class="divider" style="margin:14px 0 12px"></div>
+      <div class="card-h" style="margin-bottom:8px"><span class="card-t">Wasser</span><span class="mini">${waterN()}/${S.waterGoal}</span></div>${waterRow()}
+    </section>` : `<section class="card"><div class="card-h" style="margin-bottom:8px"><span class="card-t">Wasser</span><span class="mini">${waterN()}/${S.waterGoal}</span></div>${waterRow()}</section>`}
 
     <div class="sec-h"><span class="card-t">Projekte</span><button class="link" data-a="tab" data-id="projects">Alle</button></div>
     <div class="hscroll">${S.projects.map(p => { const st = projStats(p.id); return `
       <button class="card pmini" style="--pc:${p.color}" data-a="proj-o" data-id="${p.id}">
-        <div class="prow"><span class="pdot"></span><span class="status ${p.status}">${STATUS[p.status]}</span></div>
+        <div class="prow">${plogo(p, 's')}<span class="status ${p.status}">${STATUS[p.status]}</span></div>
         <h4>${esc(p.name)}</h4>
         <p>${p.next ? esc(p.next) : 'Nächster Schritt fehlt'}</p>
         <div class="proj-f"><div class="bar"><i style="width:${pc(st.done, st.total)}%"></i></div><span>${st.open} offen</span></div>
@@ -724,6 +897,9 @@ const pages = {
     <section class="card">${o.length ? `<div class="list">${o.map(todoItem).join('')}</div>` : `<div class="empty"><b>Leer.</b>Keine offenen Aufgaben.</div>`}</section>
     ${dt.length ? `<button class="toggle-done ${ui.showDone ? 'open' : ''}" data-a="show-done">${I.chev}Heute erledigt (${dt.length})</button>
       ${ui.showDone ? `<section class="card"><div class="list">${dt.map(todoItem).join('')}</div></section>` : ''}` : ''}
+
+    <div class="sec-h"><span class="card-t">Wasser</span><span class="mini">${waterN()} / ${S.waterGoal} Gläser</span></div>
+    <section class="card">${waterRow()}</section>
 
     <div class="sec-h"><span class="card-t">Supplements</span><button class="link" data-a="supp-edit">Bearbeiten</button></div>
     <section class="card">
@@ -779,8 +955,8 @@ const pages = {
     <p class="psub">${act} aktiv · ${open} offene Aufgaben</p>
     ${S.projects.map(p => { const st = projStats(p.id); return `
       <button class="card proj" style="--pc:${p.color}" data-a="proj-o" data-id="${p.id}">
-        <div class="proj-h"><span class="pdot"></span><h3>${esc(p.name)}</h3><span class="status ${p.status}">${STATUS[p.status]}</span></div>
-        <div class="next"><span>Nächster Schritt</span><p class="${p.next ? '' : 'none'}">${p.next ? esc(p.next) : 'Tippen, um festzulegen'}</p></div>
+        <div class="proj-h">${plogo(p)}<h3>${esc(p.name)}</h3>${(() => { const d = dlInfo(p); return d && (d.soon || d.late) ? `<span class="dl-chip ${d.late ? 'late' : ''}">${d.txt}</span>` : ''; })()}<span class="status ${p.status}">${STATUS[p.status]}</span></div>
+        <div class="next"><span>Nächster Schritt</span><p class="${p.next ? '' : 'none'}">${p.next ? esc(p.next) : 'Noch nicht festgelegt'}</p></div>
         <div class="proj-f"><div class="bar"><i style="width:${st.total ? st.done / st.total * 100 : 0}%"></i></div><span>${st.done}/${st.total} Aufgaben</span></div>
         ${validRepo(p.repo) ? `<div class="ghmini" data-gh="${esc(p.repo)}" data-mode="mini">${ghMini(p.repo)}</div>` : ''}
       </button>`; }).join('')}
@@ -839,7 +1015,7 @@ function drag(s){
 }
 let toastT;
 function toast(msg, icon = 'check'){
-  const t = $('#toast'); t.innerHTML = I[icon] + `<span>${msg}</span>`; t.classList.add('show');
+  const t = $('#toast'); t.innerHTML = (icon === 'drop' ? '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3c-3 4.8-6.5 8.6-6.5 12.5a6.5 6.5 0 0 0 13 0C18.5 11.6 15 7.8 12 3z"/></svg>' : I[icon]) + `<span>${msg}</span>`; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 function armed(el, label){
@@ -903,29 +1079,60 @@ function bodySheet(){
     <input class="field" id="bwIn" inputmode="decimal" placeholder="${last ? fmtN(last.kg) : '80'} kg" data-enter="body-save" style="font-size:24px;height:62px;text-align:center;font-weight:300;margin:12px 0 14px">
     <button class="btn" data-a="body-save">Speichern</button>`; } });
 }
+function projView(id){
+  openSheet({ render(){
+    const p = proj(id); if (!p) return '';
+    const ts = S.todos.filter(t => t.project === id), open = ts.filter(t => !t.done), done = ts.filter(t => t.done).sort((a,b) => (b.doneTs || 0) - (a.doneTs || 0)).slice(0, 3);
+    const d = dlInfo(p), c = validRepo(p.repo) && GH[p.repo], web = (p.links.find(l => /web|site|live/i.test(l.label)) || {}).url || (c && c.ok && c.info.home) || p.link;
+    return `<div class="pv-hero">${plogo(p, 'l')}<div style="min-width:0"><h2>${esc(p.name)}</h2>
+        <div class="pv-sub"><span class="status ${p.status}">${STATUS[p.status]}</span>${validRepo(p.repo) ? `${I.branch}<span>${esc(p.repo)}</span>` : ''}</div></div></div>
+      <div class="pv-actions"><button class="pvbtn v" data-a="proj-edit" data-id="${p.id}">${I.pencil}Bearbeiten</button>
+        ${web ? `<a class="pvbtn" href="${esc(fixUrl(web))}" target="_blank" rel="noopener">${I.globe}Live</a>` : ''}
+        ${validRepo(p.repo) ? `<a class="pvbtn" href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${I.branch}GitHub</a>` : ''}</div>
+      <div class="pv-stats">
+        <div class="pv-stat"><b>${open.length}</b><span>offene Aufgaben</span></div>
+        <div class="pv-stat"><b class="${d && d.late ? 'warn' : ''}">${d ? d.txt : '–'}</b><span>${d ? 'Deadline ' + fdate(p.deadline) : 'keine Deadline'}</span></div>
+        <div class="pv-stat"><b>${c && c.ok ? relTime(c.info.pushed).replace('vor ', '') : '–'}</b><span>letzter Push</span></div>
+      </div>
+      <div class="next big"><span>Nächster Schritt</span><p class="${p.next ? '' : 'none'}">${p.next ? esc(p.next) : 'Noch nicht festgelegt – unter Bearbeiten eintragen'}</p></div>
+      <span class="lbl">Aufgaben</span>
+      <div class="addrow" style="margin-bottom:6px"><input id="ptIn" class="field" placeholder="Neue Aufgabe…" enterkeyhint="done" data-enter="pt-add" data-id="${p.id}" autocomplete="off"><button class="addbtn" data-a="pt-add" data-id="${p.id}" aria-label="Aufgabe hinzufügen">${I.plus}</button></div>
+      ${open.length || done.length ? `<div class="list ptasks">${open.map(todoItem).join('')}${done.map(todoItem).join('')}</div>` : '<p class="ghhint" style="padding:4px 2px">Noch keine Aufgaben.</p>'}
+      ${p.links.filter(l => l.url).length ? `<span class="lbl">Schnellzugriff</span><div class="qlinks">${p.links.filter(l => l.url).map(l => `<a class="qlink" href="${esc(fixUrl(l.url))}" target="_blank" rel="noopener"><i>${linkIcon(l)}</i><div><b>${esc(l.label || host(l.url))}</b><span>${esc(host(l.url))}</span></div></a>`).join('')}</div>` : ''}
+      <span class="lbl">GitHub & Codespaces</span>
+      <div class="gh" data-gh="${esc(p.repo)}">${ghFull(p.repo)}</div>
+      ${p.notes ? `<span class="lbl">Notizen</span><div class="notes">${esc(p.notes)}</div>` : ''}`;
+  }});
+}
 function projSheet(id, isNew){
   openSheet({ focus: isNew ? '.title-in' : null, select:true, render(){
     const p = proj(id); if (!p) return '';
-    const ts = S.todos.filter(t => t.project === id), open = ts.filter(t => !t.done), done = ts.filter(t => t.done).sort((a,b) => (b.doneTs || 0) - (a.doneTs || 0)).slice(0, 5);
-    return `<input class="title-in" data-b="proj" data-id="${p.id}" data-f="name" value="${esc(p.name)}" autocomplete="off">
+    return `<p class="sh-s" style="margin:0">Projekt bearbeiten</p>
+      <input class="title-in" data-b="proj" data-id="${p.id}" data-f="name" value="${esc(p.name)}" autocomplete="off">
+      <span class="lbl">Logo</span>
+      <div class="logo-edit">${plogo(p, 'l')}<div class="btns">
+        <button class="btn ghost" data-a="logo-pick" data-id="${p.id}">${I.image}Logo wählen</button>
+        ${p.logo ? `<button class="txtbtn" style="padding:6px" data-a="logo-rm" data-id="${p.id}">Logo entfernen</button>` : ''}</div></div>
+      <input type="file" id="logoFile" accept="image/*" hidden>
       <span class="lbl">Status</span>
       <div class="seg">${Object.entries(STATUS).map(([k,v]) => `<button class="${p.status === k ? 'on' : ''}" data-a="proj-st" data-id="${p.id}" data-s="${k}">${v}</button>`).join('')}</div>
       <span class="lbl">Nächster Schritt</span>
       <input class="field" data-b="proj" data-id="${p.id}" data-f="next" value="${esc(p.next)}" placeholder="Was ist als Nächstes dran?" autocomplete="off">
-      <span class="lbl">Aufgaben · ${open.length} offen</span>
-      <div class="addrow" style="margin-bottom:6px"><input id="ptIn" class="field" placeholder="Aufgabe für ${esc(p.name)}…" enterkeyhint="done" data-enter="pt-add" data-id="${p.id}" autocomplete="off"><button class="addbtn" data-a="pt-add" data-id="${p.id}" aria-label="Aufgabe hinzufügen">${I.plus}</button></div>
-      <div class="list">${open.map(todoItem).join('')}${done.map(todoItem).join('')}</div>
-      <span class="lbl">GitHub</span>
-      <input class="field" data-b="proj" data-id="${p.id}" data-f="repo" data-change="repo" value="${esc(p.repo)}" placeholder="besitzer/repo oder GitHub-Link" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-bottom:10px">
-      <div class="gh" data-gh="${esc(p.repo)}">${ghFull(p.repo)}</div>
+      <span class="lbl">Deadline</span>
+      <input class="field" type="date" data-b="proj" data-id="${p.id}" data-f="deadline" value="${esc(p.deadline)}">
+      <span class="lbl">GitHub-Repo</span>
+      <input class="field" data-b="proj" data-id="${p.id}" data-f="repo" data-change="repo" value="${esc(p.repo)}" placeholder="besitzer/repo oder GitHub-Link" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <span class="lbl">Schnellzugriff-Links</span>
+      ${p.links.map((l, i) => `<div class="lrow"><input class="field" data-b="plink" data-id="${p.id}" data-i="${i}" data-f="label" value="${esc(l.label)}" placeholder="Name" autocomplete="off">
+        <input class="field" data-b="plink" data-id="${p.id}" data-i="${i}" data-f="url" value="${esc(l.url)}" placeholder="https://…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="icon-sm" data-a="plink-rm" data-id="${p.id}" data-i="${i}" aria-label="Link entfernen">${I.x}</button></div>`).join('')}
+      <button class="add-dash" data-a="plink-add" data-id="${p.id}">${I.plus}Link hinzufügen</button>
       <span class="lbl">Notizen</span>
       <textarea class="field" data-b="proj" data-id="${p.id}" data-f="notes" placeholder="Ideen, Kontakte, Infos…">${esc(p.notes)}</textarea>
-      <span class="lbl">Website / Link</span>
-      <div class="linkrow"><input class="field" data-b="proj" data-id="${p.id}" data-f="link" value="${esc(p.link)}" placeholder="https://…" inputmode="url" autocomplete="off" autocapitalize="off">
-        ${p.link ? `<a class="addbtn" href="${esc(/^https?:\/\//.test(p.link) ? p.link : 'https://' + p.link)}" target="_blank" rel="noopener">${I.ext}</a>` : ''}</div>
       <span class="lbl">Farbe</span>
       <div class="colors">${PCOLORS.map(c => `<button class="${p.color === c ? 'on' : ''}" style="--pc:${c}" data-a="proj-c" data-id="${p.id}" data-c="${c}"></button>`).join('')}</div>
-      <div style="margin-top:22px"><button class="txtbtn danger" data-a="proj-del" data-id="${p.id}">Projekt löschen</button></div>`;
+      <div style="margin-top:22px"><button class="btn" data-a="close">${I.check}Fertig</button>
+      <button class="txtbtn danger" data-a="proj-del" data-id="${p.id}" style="margin-top:8px">Projekt löschen</button></div>`;
   }});
 }
 function settingsSheet(){
@@ -934,6 +1141,8 @@ function settingsSheet(){
     <input class="field" data-b="name" value="${esc(S.name)}" autocomplete="off">
     <span class="lbl">Trainingsziel pro Woche</span>
     <div class="stepper"><button data-a="goal" data-id="-1">−</button><b>${S.weekGoal} Trainings</b><button data-a="goal" data-id="1">+</button></div>
+    <span class="lbl">Trinkziel pro Tag</span>
+    <div class="stepper"><button data-a="wgoal" data-id="-1">−</button><b>${S.waterGoal} Gläser</b><button data-a="wgoal" data-id="1">+</button></div>
     <span class="lbl">GitHub-Token (optional)</span>
     <input class="field" type="password" data-change="ghtoken" value="${esc(tok)}" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="hint">Nur nötig, damit deine <b>Codespaces</b> und private Repos in den Projekten erscheinen. Der Token bleibt nur auf diesem Handy und wird nirgendwohin hochgeladen. Erstellen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained Token</a> mit Lese-Rechten für „Codespaces“ und „Contents“.${tok ? ' <b style="color:#a7f3d0">Token aktiv.</b>' : ''}</p>
@@ -942,7 +1151,7 @@ function settingsSheet(){
     <button class="btn ghost" data-a="import">Backup laden</button>
     <input type="file" id="impFile" accept="application/json,.json" hidden>
     <div style="margin-top:18px"><button class="txtbtn danger" data-a="reset">Alles zurücksetzen</button></div>
-    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 2.0</p>`; } });
+    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 3.0</p>`; } });
 }
 
 /* =================== Aktionen =================== */
@@ -1028,9 +1237,28 @@ const A = {
   },
 
   /* Projekte */
-  'proj-o': id => projSheet(id),
+  'proj-o': id => projView(id),
+  'proj-edit': id => projSheet(id),
+  'plink-add': id => { proj(id).links.push({ label:'', url:'' }); save(); refresh(); setTimeout(() => { const n = document.querySelectorAll('.sheet .lrow input[data-f=label]'); n.length && n[n.length - 1].focus(); }, 30); },
+  'plink-rm': (id, el) => { proj(id).links.splice(+el.dataset.i, 1); save(); refresh(); },
+  'logo-pick': id => {
+    const f = $('#logoFile'); f.value = '';
+    f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader();
+      r.onload = () => { const img = new Image(); img.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+        const sc = Math.min(256 / img.width, 256 / img.height) * .88, w = img.width * sc, h = img.height * sc;
+        x.drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h);
+        proj(id).logo = c.toDataURL('image/jpeg', .88); save(); refresh(); toast('Logo gespeichert', 'image');
+      }; img.src = r.result; }; r.readAsDataURL(file); };
+    f.click();
+  },
+  'logo-rm': id => { proj(id).logo = ''; save(); refresh(); },
+  'water-add': () => { const n = waterN(); S.water = { d:dkey(), n:Math.min(n + 1, S.waterGoal * 2) }; save(); haptic(); if (n + 1 === S.waterGoal) toast('Trinkziel erreicht', 'drop'); refresh(); },
+  'water-set': id => { const n = waterN(), v = +id; S.water = { d:dkey(), n: v === n ? v - 1 : v }; save(); haptic(); if (v === S.waterGoal && n < v) toast('Trinkziel erreicht', 'drop'); refresh(); },
+  wgoal: id => { S.waterGoal = Math.min(16, Math.max(4, S.waterGoal + +id)); save(); refresh(); },
   'proj-add': () => {
-    const p = { id:uid(), name:'Neues Projekt', color:PCOLORS[S.projects.length % PCOLORS.length], status:'aktiv', next:'', notes:'', link:'', repo:'' };
+    const p = { id:uid(), name:'Neues Projekt', color:PCOLORS[S.projects.length % PCOLORS.length], status:'aktiv', next:'', notes:'', link:'', repo:'', logo:'', deadline:'', links:[] };
     S.projects.push(p); save(); renderView(false); projSheet(p.id, true);
   },
   'proj-st': (id, el) => { proj(id).status = el.dataset.s; save(); haptic(); refresh(); },
@@ -1038,9 +1266,9 @@ const A = {
   'pt-add': id => { const i = $('#ptIn'); if (addTodo(i.value, { project:id })) { refresh(); $('#ptIn').focus(); } else nudge(i); },
   'proj-del': (id, el) => {
     if (!armed(el, 'Projekt + Aufgaben löschen? Nochmal tippen')) return;
-    S.projects = S.projects.filter(p => p.id !== id); S.todos = S.todos.filter(t => t.project !== id); save(); closeSheet(); toast('Projekt gelöscht');
+    S.projects = S.projects.filter(p => p.id !== id); S.todos = S.todos.filter(t => t.project !== id); save(); while (sheets.length) closeSheet(); toast('Projekt gelöscht');
   },
-  'gh-refresh': id => { ghLoad(id, true); csLoad(true); toast('GitHub wird aktualisiert', 'refresh'); },
+  'gh-refresh': id => { ghLoad(id, true); ghDetail(id, true); csLoad(true); toast('GitHub wird aktualisiert', 'refresh'); },
 
   goal: id => { S.weekGoal = Math.min(7, Math.max(1, S.weekGoal + +id)); save(); refresh(); },
   export: async () => {
@@ -1070,6 +1298,7 @@ document.addEventListener('keydown', e => {
 const B = {
   todo: t => { const x = S.todos.find(y => y.id === t.dataset.id); if (x) { x.text = t.value; saveSoon(); renderView(false); } },
   proj: t => { const p = proj(t.dataset.id); if (p) { p[t.dataset.f] = t.dataset.f === 'repo' ? t.value.trim() : t.value; saveSoon(); if (t.dataset.f !== 'repo') renderView(false); } },
+  plink: t => { const p = proj(t.dataset.id), l = p && p.links[+t.dataset.i]; if (l) { l[t.dataset.f] = t.value.trim(); saveSoon(); } },
   day: t => { const d = pday(t.dataset.id); if (d) { d[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
   dex: t => { const d = pday(t.dataset.id), e = d && d.ex[+t.dataset.i]; if (e) { e[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
   name: t => { S.name = t.value.trim() || 'Sam'; saveSoon(); renderView(false); },
