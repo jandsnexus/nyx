@@ -25,7 +25,9 @@
 html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue","Segoe UI",Roboto,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 input,textarea{-webkit-user-select:text;user-select:text}
 body{min-height:100dvh;overflow-x:hidden}
-body.locked{overflow:hidden}
+body.locked{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+button,a,[role=button],.tab{touch-action:manipulation}
+img{-webkit-user-drag:none;user-select:none}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(100% 46% at 50% -10%,rgba(124,58,237,.26),transparent 70%),
              radial-gradient(60% 34% at 115% 60%,rgba(91,33,182,.10),transparent 70%),
@@ -312,7 +314,7 @@ svg{display:block}
 .qlink b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qlink span{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow{display:grid;grid-template-columns:.8fr 1.4fr 34px;gap:8px;margin-bottom:8px;align-items:center}
-.lrow .field{height:46px;font-size:15px !important;padding:0 12px}
+.lrow .field{height:46px;font-size:16px !important;padding:0 12px}
 .logo-edit{display:flex;align-items:center;gap:14px}
 .logo-edit .btns{display:flex;flex-direction:column;gap:8px;flex:1}
 .logo-edit .btn{height:44px;font-size:14px}
@@ -408,19 +410,20 @@ svg{display:block}
 .fbtns .btn.out{background:rgba(244,63,94,.12);border:1px solid rgba(251,113,133,.35);box-shadow:none;color:#fecdd3}
 .fbtns .btn.out svg{color:#fda4af}
 .areas{display:grid;gap:10px;margin-bottom:14px}
-.area{display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.043),rgba(255,255,255,.014));border:1px solid var(--line);width:100%}
+.area{display:flex;align-items:center;gap:12px;padding:14px;min-width:0;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.043),rgba(255,255,255,.014));border:1px solid var(--line);width:100%}
 .area-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
 .area-ico svg{width:20px;height:20px}
 .area-ico img{width:42px;height:42px;border-radius:13px;object-fit:cover}
 .area .tx{flex:1;min-width:0}
 .area .tx b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.area .tx small{white-space:nowrap}
+.area .tx small{white-space:nowrap;display:flex;align-items:center}
 .area .tx small{font-size:12.5px;color:var(--mute)}
 .area .sum{text-align:right;font-variant-numeric:tabular-nums;flex:none}
-.area .sum b{display:block;font-size:16px;font-weight:500}
+.area .sum b{display:block;font-size:15.5px;font-weight:500;white-space:nowrap}
+.area .sum small{white-space:nowrap}
 .area .sum small{font-size:11.5px;color:var(--mute)}
 .area.on{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 18%,transparent)}
-.quickcut{flex:none;height:34px;padding:0 10px;white-space:nowrap;border-radius:12px;background:color-mix(in srgb,var(--ac) 20%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:#fff;font-size:13px;font-weight:500}
+.quickcut{flex:none;height:24px;padding:0 9px;margin-left:6px;vertical-align:1px;font-size:12px !important;white-space:nowrap;border-radius:12px;background:color-mix(in srgb,var(--ac) 20%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:#fff;font-size:13px;font-weight:500}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .tbl td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
@@ -526,6 +529,17 @@ svg{display:block}
 .mail-in{display:flex;gap:8px}
 .mail-in .field{flex:1}
 
+/* ---------- Start-Animation ---------- */
+#splash{position:fixed;inset:0;z-index:900;display:grid;place-items:center;pointer-events:auto}
+#splash .sbg{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 45%,#140f22,#060609 70%)}
+#splash .stars{position:absolute;inset:0}
+#splash .moon{position:relative;z-index:2;width:132px;height:132px;opacity:0;will-change:transform,opacity,filter}
+#splash .moon svg{width:100%;height:100%;overflow:visible}
+#splash .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ddd6fe;opacity:0;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.9}}
+body.splashing .greet .grad{opacity:0}
+body.splashing #tabbar{opacity:0;transform:translate(-50%,40px)}
+
 /* ---------- Tabbar ---------- */
 #tabbar{position:fixed;z-index:50;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:calc(100% - 24px);max-width:400px;height:68px;display:flex;padding:7px;border-radius:27px;
   background:rgba(20,17,30,.62);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
@@ -623,6 +637,13 @@ textarea.field{height:auto;min-height:120px;padding:13px 15px;resize:none;line-h
   </nav>
 </div>
 <div id="sheets"></div>
+<div id="splash" aria-hidden="true"><div class="sbg"></div><div class="stars"><i style="left:22%;top:30%"></i><i style="left:74%;top:24%;animation-delay:.4s"></i><i style="left:64%;top:66%;animation-delay:.8s"></i><i style="left:30%;top:70%;animation-delay:1.1s"></i><i style="left:84%;top:48%;animation-delay:.2s"></i></div>
+  <div class="moon"><svg viewBox="0 0 200 200"><defs>
+    <linearGradient id="spm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f3ff"/><stop offset=".45" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <mask id="spcut"><rect width="200" height="200" fill="#fff"/><circle cx="128" cy="72" r="70" fill="#000"/></mask>
+    <filter id="spg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <g mask="url(#spcut)"><circle cx="96" cy="104" r="80" fill="#8b5cf6" opacity=".8" filter="url(#spg)"/><circle cx="96" cy="104" r="80" fill="url(#spm)"/></g>
+    <circle cx="158" cy="44" r="5" fill="#ddd6fe"/></svg></div></div>
 <div id="toast"></div>
 
 <script>
@@ -884,8 +905,10 @@ function suppStreak(){
 
 /* =================== GitHub (nur lesen) =================== */
 const GHK = 'nyx.gh', GHT = 'nyx.ghtoken';
-let GH = {}; try { GH = JSON.parse(localStorage.getItem(GHK)) || {}; } catch(e){}
-const saveGH = () => { try { localStorage.setItem(GHK, JSON.stringify(GH)); } catch(e){} };
+const GH_V = 3;
+let GH = {}; try { GH = JSON.parse(localStorage.getItem(GHK)) || {}; if (GH._v !== GH_V) GH = { _v:GH_V }; } catch(e){ GH = { _v:GH_V }; }
+const DETAIL0 = { days:Array(14).fill(0), n14:0, commits:[], langs:[], prs:[], dep:null, deps:[], runs:[], branches:[], contrib:[], issues:[], rels:[], readme:'' };
+const saveGH = () => { GH._v = GH_V; try { localStorage.setItem(GHK, JSON.stringify(GH)); } catch(e){} };
 const ghToken = () => { try { return localStorage.getItem(GHT) || ''; } catch(e){ return ''; } };
 const inflight = {};
 async function ghFetch(path){
@@ -963,6 +986,7 @@ const csFor = repo => (GH._cs && GH._cs.ok ? GH._cs.list : []).filter(x => x.rep
 function ghMini(repo){
   const c = GH[repo];
   if (!c) return `${I.branch}<span>GitHub lädt…</span>`;
+  if (c.ok && !c.info) return `${I.branch}<span>GitHub lädt…</span>`;
   if (!c.ok) return `${I.branch}<span>${c.err === '404' ? 'Repo privat oder nicht gefunden' : 'GitHub gerade nicht erreichbar'}</span>`;
   const run = csFor(repo).some(x => x.state === 'Available');
   return `${I.branch}<span>Push ${relTime(c.info.pushed)}${c.info.lang ? ' · ' + esc(c.info.lang) : ''}</span>${run ? '<span class="live-dot"></span><span>Codespace läuft</span>' : ''}`;
@@ -970,8 +994,9 @@ function ghMini(repo){
 function ghFull(repo){
   if (!repo) return `<p class="ghhint">Kein Repo verknüpft. Unter <b>Bearbeiten</b> kannst du eins eintragen (z. B. jandsnexus/bella-pizza).</p>`;
   if (!validRepo(repo)) return `<p class="ghhint">Format: <b>besitzer/repo</b> oder der GitHub-Link.</p>`;
-  const c = GH[repo], d = GH['d:' + repo];
+  const c = GH[repo], d0 = GH['d:' + repo], d = d0 && d0.ok ? { ...DETAIL0, ...d0 } : d0;
   if (!c) return `<div class="ghload">Lade GitHub…</div>`;
+  if (!c.info) return `<div class="ghload">Lade GitHub…</div>`;
   if (!c.ok) return `<p class="ghhint">${c.err === '404' ? 'Repo nicht gefunden. Wenn es privat ist: GitHub-Token in den Einstellungen hinterlegen.' : c.err === '403' ? 'GitHub-Limit erreicht (60 Abrufe pro Stunde ohne Token). Mit Token in den Einstellungen gibt es kein Limit.' : 'GitHub gerade nicht erreichbar.'}</p>
     <div class="gh-btns"><button class="ghbtn" data-a="gh-refresh" data-id="${esc(repo)}">Nochmal versuchen</button></div>`;
   const i = c.info;
@@ -1025,11 +1050,11 @@ function csBlock(repo){
     : '<p class="ghhint">Noch kein Codespace für dieses Repo.</p>') + `<div class="gh-btns">${newBtn}</div>`;
 }
 function paintGH(){
-  document.querySelectorAll('[data-gh]').forEach(el => { const r = el.dataset.gh; el.innerHTML = el.dataset.mode === 'mini' ? ghMini(r) : ghFull(r); });
+  document.querySelectorAll('[data-gh]').forEach(el => { const r = el.dataset.gh; el.innerHTML = safe(() => el.dataset.mode === 'mini' ? ghMini(r) : ghFull(r), 'GitHub'); });
 }
 function ghKick(){
   const els = document.querySelectorAll('[data-gh]'); if (!els.length) return;
-  els.forEach(el => { ghLoad(el.dataset.gh); if (el.dataset.mode !== 'mini') ghDetail(el.dataset.gh); }); csLoad();
+  els.forEach(el => { if (!validRepo(el.dataset.gh)) return; ghLoad(el.dataset.gh); if (el.dataset.mode !== 'mini') ghDetail(el.dataset.gh); }); csLoad();
 }
 
 /* =================== E-Mail (Gmail nur lesen) =================== */
@@ -1360,8 +1385,7 @@ const pages = {
     <div class="areas">${Object.keys(AREAS).map(k => { const x = finMonth(mk, k); return `
       <div class="area" style="--ac:${AREAS[k].color}" data-a="area-o" data-id="${k}" role="button">
         <span class="area-ico">${areaIco(k)}</span>
-        <div class="tx"><b>${esc(aName(k))}</b><small>${k === 'friseur' ? `${x.cuts} Schnitt${x.cuts === 1 ? '' : 'e'}` : k === 'bella' ? (() => { const h = x.rows.reduce((a,e) => a + (e.hours || 0), 0); return h ? `${fmtN(h)} Std gearbeitet` : 'Lohn & Trinkgeld'; })() : S.budget ? `Budget ${eurS(S.budget)}` : 'Alltag & Fixkosten'}</small></div>
-        ${k === 'friseur' && cur ? `<button class="quickcut" data-a="fin-cut" aria-label="Haarschnitt eintragen">+${eurS(S.cutPrice)}</button>` : ''}
+        <div class="tx"><b>${esc(aName(k))}</b><small>${k === 'friseur' ? `${x.cuts} Schnitt${x.cuts === 1 ? '' : 'e'}${cur ? ` <button class="quickcut" data-a="fin-cut" aria-label="Haarschnitt eintragen">+${eurS(S.cutPrice)}</button>` : ''}` : k === 'bella' ? (() => { const h = x.rows.reduce((a,e) => a + (e.hours || 0), 0); return h ? `${fmtN(h)} Std gearbeitet` : 'Lohn & Trinkgeld'; })() : S.budget ? `Budget ${eurS(S.budget)}` : 'Alltag & Fixkosten'}</small></div>
         <div class="sum"><b class="${x.saldo >= 0 ? 'pos' : 'neg2'}">${x.saldo > 0 ? '+' : ''}${eur(x.saldo)}</b><small>+${eurS(x.inc)} · −${eurS(x.out)}</small></div>
       </div>`; }).join('')}</div>
 
@@ -1385,7 +1409,7 @@ const pages = {
         <div class="proj-h">${plogo(p)}<h3>${esc(p.name)}</h3>${(() => { const d = dlInfo(p); return d && (d.soon || d.late) ? `<span class="dl-chip ${d.late ? 'late' : ''}">${d.txt}</span>` : ''; })()}<span class="status ${p.status}">${STATUS[p.status]}</span></div>
         <div class="next"><span>Nächster Schritt</span><p class="${p.next ? '' : 'none'}">${p.next ? esc(p.next) : 'Noch nicht festgelegt'}</p></div>
         <div class="proj-f"><div class="bar"><i style="width:${st.total ? st.done / st.total * 100 : 0}%"></i></div><span>${st.done}/${st.total} Aufgaben</span></div>
-        ${validRepo(p.repo) ? `<div class="ghmini" data-gh="${esc(p.repo)}" data-mode="mini">${ghMini(p.repo)}</div>` : ''}
+        ${validRepo(p.repo) ? `<div class="ghmini" data-gh="${esc(p.repo)}" data-mode="mini">${safe(() => ghMini(p.repo), 'GitHub')}</div>` : ''}
       </button>`; }).join('')}
     ${S.projects.length ? '' : '<div class="empty"><b>Keine Projekte.</b>Leg oben rechts eins an.</div>'}`;
   },
@@ -1398,12 +1422,13 @@ const TABS = ['home','gym','daily','cal','projects','fin'];
 
 function renderView(animate){
   if (tab === 'home' && gTok()) setTimeout(() => mailLoad(), 50);
-  $('#view').innerHTML = `<div class="${animate ? 'anim' : ''}">${pages[tab]()}</div>`;
+  $('#view').innerHTML = `<div class="${animate ? 'anim' : ''}">${safe(() => pages[tab](), 'Diese Seite')}</div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.ring .prog').forEach(c => c.style.strokeDashoffset = c.dataset.to)));
   ghKick();
 }
 function go(t){
   if (!TABS.includes(t)) return;
+  while (sheets.length) closeSheet();
   const same = t === tab; tab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.id === t));
   $('#tabind').style.transform = `translateX(${TABS.indexOf(t) * 100}%)`;
@@ -1414,7 +1439,7 @@ function go(t){
 function refresh(){ renderView(false); sheets.forEach(paint); }
 
 /* Sheets */
-const sheets = [];
+const sheets = []; let lockY = 0;
 function openSheet(def){
   const wrap = document.createElement('div');
   wrap.className = 'sheet-wrap';
@@ -1422,17 +1447,18 @@ function openSheet(def){
   $('#sheets').appendChild(wrap);
   const s = Object.assign({}, def, { wrap, body: wrap.querySelector('.sheet-body') });
   sheets.push(s); paint(s); drag(s);
-  document.body.classList.add('locked');
+  if (!document.body.classList.contains('locked')) { lockY = window.scrollY; document.body.style.top = -lockY + 'px'; document.body.classList.add('locked'); }
   if (def.focus) setTimeout(() => { const el = $(def.focus, s.body); if (el) { el.focus(); def.select && el.select(); } }, 380);
   return s;
 }
-function paint(s){ const sh = s.wrap.querySelector('.sheet'), sc = sh.scrollTop; s.body.innerHTML = s.render(); sh.scrollTop = sc; ghKick(); }
+function safe(fn, what){ try { return fn(); } catch(e){ console.error(what, e); return `<div class="empty"><b>Hier ist etwas schiefgelaufen.</b>${esc(what)} konnte nicht angezeigt werden. Tippe oben rechts in GitHub auf Aktualisieren oder öffne es nochmal.</div>`; } }
+function paint(s){ const sh = s.wrap.querySelector('.sheet'), sc = sh.scrollTop; s.body.innerHTML = safe(() => s.render(), 'Dieser Bereich'); sh.scrollTop = sc; ghKick(); }
 function closeSheet(){
   const s = sheets.pop(); if (!s) return;
   document.activeElement && document.activeElement.blur();
   s.wrap.classList.add('closing');
   setTimeout(() => s.wrap.remove(), 290);
-  if (!sheets.length) document.body.classList.remove('locked');
+  if (!sheets.length) { document.body.classList.remove('locked'); document.body.style.top = ''; window.scrollTo(0, lockY); }
   renderView(false);
 }
 function drag(s){
@@ -1575,7 +1601,7 @@ function projView(id){
       ${open.length || done.length ? `<div class="list ptasks">${open.map(todoItem).join('')}${done.map(todoItem).join('')}</div>` : '<p class="ghhint" style="padding:4px 2px">Noch keine Aufgaben.</p>'}
       ${p.links.filter(l => l.url).length ? `<span class="lbl">Schnellzugriff</span><div class="qlinks">${p.links.filter(l => l.url).map(l => `<a class="qlink" href="${esc(fixUrl(l.url))}" target="_blank" rel="noopener"><i>${linkIcon(l)}</i><div><b>${esc(l.label || host(l.url))}</b><span>${esc(host(l.url))}</span></div></a>`).join('')}</div>` : ''}
       <span class="lbl">GitHub & Codespaces</span>
-      <div class="gh" data-gh="${esc(p.repo)}">${ghFull(p.repo)}</div>
+      <div class="gh" data-gh="${esc(p.repo)}">${safe(() => ghFull(p.repo), 'GitHub')}</div>
       ${p.notes ? `<span class="lbl">Notizen</span><div class="notes">${esc(p.notes)}</div>` : ''}`;
   }});
 }
@@ -1634,7 +1660,7 @@ function areaView(k){
       tiles = `<div class="pv-stat"><b>${eurS(x.inc)}</b><span>verdient</span></div><div class="pv-stat"><b>${h ? fmtN(h) : '–'}</b><span>Stunden</span></div><div class="pv-stat"><b>${h ? eurS(x.inc / h) : '–'}</b><span>pro Stunde</span></div>`;
       const pj = S.projects.find(p => /bella/i.test(p.name));
       extra = `<span class="lbl">Aufteilung</span><section class="card"><div class="catrow"><span>Lohn</span><b style="color:#bbf7d0">${eur(lohn)}</b></div><div class="catrow"><span>Trinkgeld</span><b style="color:#bbf7d0">${eur(tip)}</b></div><div class="catrow"><span>Sonstiges</span><b style="color:#bbf7d0">${eur(x.inc - lohn - tip)}</b></div></section>
-        ${pj ? `<span class="lbl">Projekt & Website</span><button class="linkcard" data-a="proj-o" data-id="${pj.id}">${plogo(pj)}<div class="tx" style="flex:1;min-width:0"><b>${esc(pj.name)} – Website & System</b>${validRepo(pj.repo) ? `<div class="ghmini" data-gh="${esc(pj.repo)}" data-mode="mini" style="border:0;margin:4px 0 0;padding:0">${ghMini(pj.repo)}</div>` : '<small>Projekt öffnen</small>'}</div>${I.chev}</button>` : ''}`;
+        ${pj ? `<span class="lbl">Projekt & Website</span><button class="linkcard" data-a="proj-o" data-id="${pj.id}">${plogo(pj)}<div class="tx" style="flex:1;min-width:0"><b>${esc(pj.name)} – Website & System</b>${validRepo(pj.repo) ? `<div class="ghmini" data-gh="${esc(pj.repo)}" data-mode="mini" style="border:0;margin:4px 0 0;padding:0">${safe(() => ghMini(pj.repo), 'GitHub')}</div>` : '<small>Projekt öffnen</small>'}</div>${I.chev}</button>` : ''}`;
     } else {
       const outs = {}; x.rows.filter(e => e.type === 'out').forEach(e => outs[e.cat] = (outs[e.cat] || 0) + e.amount); if (fxSum) outs['Fixkosten'] = fxSum;
       const cats = Object.entries(outs).sort((a,b) => b[1] - a[1]), mx = cats.length ? cats[0][1] : 1, left = S.budget - x.out;
@@ -1755,7 +1781,7 @@ function settingsSheet(){
     <button class="btn ghost" data-a="import">Backup laden</button>
     <input type="file" id="impFile" accept="application/json,.json" hidden>
     <div style="margin-top:18px"><button class="txtbtn danger" data-a="reset">Alles zurücksetzen</button></div>
-    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 5.0</p>`; } });
+    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 5.1</p>`; } });
 }
 
 /* =================== Aktionen =================== */
@@ -1984,6 +2010,30 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !s
 if (/[?&]dev\b/.test(location.search)) document.documentElement.classList.add('dev');
 $('#gateUrl').textContent = location.host + location.pathname.replace(/index\.html$/, '');
 go('home');
+(function splash(){
+  const sp = $('#splash'), moon = $('#splash .moon');
+  const done = () => { document.body.classList.remove('splashing'); sp && sp.remove(); };
+  if (!sp || matchMedia('(prefers-reduced-motion: reduce)').matches || !moon.animate || window.__mailFresh) { done(); return; }
+  document.body.classList.add('splashing');
+  let skipped = false; sp.addEventListener('click', () => { skipped = true; finish(); }, { once:true });
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  moon.animate([{ opacity:0, transform:'scale(.55) rotate(-25deg)', filter:'blur(14px)' }, { opacity:1, transform:'scale(1) rotate(0)', filter:'blur(0)' }], { duration:900, easing:ease, fill:'forwards' });
+  setTimeout(() => { if (!skipped) finish(); }, 1350);
+  function finish(){
+    if (finish.ran) return; finish.ran = true;
+    window.scrollTo(0, 0); ring.last = 0; renderView(true);
+    const name = $('.greet .grad'), r = name && name.getBoundingClientRect(), m = moon.getBoundingClientRect();
+    const dx = r ? r.left + r.width / 2 - (m.left + m.width / 2) : 0, dy = r ? r.top + r.height / 2 - (m.top + m.height / 2) : -300, sc = r ? Math.max(.18, r.height / m.height * .9) : .2;
+    const T = skipped ? 320 : 1000;
+    moon.animate([{ transform:'translate(0,0) scale(1)', opacity:1, filter:'blur(0) drop-shadow(0 0 0 #8b5cf6)' },
+      { offset:.72, transform:`translate(${dx}px,${dy}px) scale(${sc * 1.35})`, opacity:1, filter:'blur(0) drop-shadow(0 0 18px #8b5cf6)' },
+      { transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:0, filter:'blur(8px) drop-shadow(0 0 30px #a78bfa)' }], { duration:T, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards' });
+    [$('#splash .sbg'), $('#splash .stars')].forEach(el => el.animate([{ opacity:1 }, { opacity:0 }], { duration:skipped ? 300 : 650, delay:skipped ? 0 : 200, easing:ease, fill:'forwards' }));
+    document.body.classList.remove('splashing');
+    if (name) name.animate([{ opacity:0, filter:'blur(12px)', letterSpacing:'.3em', transform:'scale(.92)' }, { opacity:1, filter:'blur(0)', letterSpacing:'normal', transform:'none' }], { duration:skipped ? 300 : 750, delay:skipped ? 0 : 680, easing:ease, fill:'backwards' });
+    setTimeout(() => sp.remove(), T + 80);
+  }
+})();
 if (window.__mailFresh) { toast('Gmail verbunden', 'mail'); mailLoad(true); }
 if (window.__mailErr) toast('Gmail-Verbindung abgebrochen', 'x');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
