@@ -371,6 +371,7 @@ svg{display:block}
 .qday{display:flex;gap:8px;margin:14px 0 4px}
 .qday button{flex:1;text-align:center;height:38px;border-radius:12px;font-size:13.5px;font-weight:500;color:var(--mute);background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .qday button.on{color:#fff;background:rgba(139,92,246,.22);border-color:rgba(167,139,250,.45)}
+.dayhead .mini{white-space:nowrap}
 .dayhead{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin:26px 3px 12px}
 .dayhead h2{font-size:22px;line-height:1.25;font-weight:300;letter-spacing:-.025em}
 .dayhead h2 b{font-weight:600}
@@ -441,6 +442,89 @@ svg{display:block}
 .fixrow b{font-weight:500;font-variant-numeric:tabular-nums}
 .monthnav{display:flex;align-items:center;gap:6px}
 .monthnav span{font-size:14px;color:var(--soft);min-width:116px;text-align:center}
+
+/* ---------- Bereichs-Ansichten ---------- */
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:6px 0 8px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.bpair{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.bpair i{width:42%;max-width:14px;border-radius:4px 4px 2px 2px;min-height:2px}
+.bi{background:linear-gradient(180deg,#bbf7d0,#22c55e)}.bo{background:linear-gradient(180deg,#fecdd3,#f43f5e)}
+.bcol span{font-size:11px;color:var(--dim)}
+.bcol.cur span{color:var(--v3);font-weight:600}
+.blegend{display:flex;gap:14px;font-size:11.5px;color:var(--mute)}
+.blegend span{display:inline-flex;align-items:center;gap:6px}
+.blegend i{width:8px;height:8px;border-radius:3px}
+.av-hero{display:flex;align-items:center;gap:16px;margin:2px 0 16px}
+.av-ico{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 20%,#0d0c13);color:var(--ac);box-shadow:0 12px 30px -10px var(--ac),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.av-ico svg{width:34px;height:34px}
+.av-ico img{width:100%;height:100%;object-fit:cover}
+.av-hero h2{font-size:30px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.catrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:8px 0}
+.catrow span{font-size:14.5px}
+.catrow b{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:#fecdd3}
+.catrow .bar{grid-column:1 / -1}
+.catrow .bar i{background:linear-gradient(90deg,#be123c,#fda4af);box-shadow:none}
+.budget .bar{height:8px;border-radius:8px;margin:10px 0 8px}
+.budget .bar i{border-radius:8px}
+.budget.over .bar i{background:linear-gradient(90deg,#be123c,#fb7185)}
+.kunde{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kunde:last-child{border-bottom:0}
+.kunde .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 22%,transparent);color:#fff;font-size:13px;font-weight:600;flex:none}
+.kunde .tx small{display:block;font-size:12px;color:var(--mute)}
+.kunde b{font-weight:500;font-variant-numeric:tabular-nums}
+.linkcard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);width:100%}
+.linkcard > svg{width:18px;height:18px;color:var(--dim);flex:none}
+.linkcard .plogo{flex:none}
+.linkcard .tx b{display:block;font-size:16px;font-weight:500}
+.linkcard .tx small{font-size:12.5px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{padding:14px 12px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0;position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;width:90px;height:90px;right:-40px;top:-46px;background:radial-gradient(circle,var(--tc),transparent 70%);opacity:.3}
+.tile i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 18%,transparent);color:var(--tc)}
+.tile i svg{width:16px;height:16px}
+.tile b{font-size:22px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile b small{font-size:13px;color:var(--mute);font-weight:400}
+.tile span{font-size:12px;color:var(--mute)}
+.hist14{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.hist14 i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.06)}
+.hist14 i.on{background:linear-gradient(135deg,var(--v2),var(--vd));box-shadow:0 0 8px rgba(139,92,246,.35)}
+.hist14 i.part{background:rgba(139,92,246,.35)}
+.srow2{padding:12px 0;border-bottom:1px solid var(--line)}
+.srow2:last-child{border-bottom:0}
+.srow2 .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.srow2 .top b{font-weight:500;font-size:15.5px}
+.srow2 .top span{font-size:12.5px;color:var(--mute)}
+.wbars{display:flex;align-items:flex-end;gap:8px;height:120px;position:relative;margin:4px 0 6px}
+.wbars .goal{position:absolute;left:0;right:0;border-top:1px dashed rgba(147,197,253,.45)}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wcol i{width:70%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#bfdbfe,#3b82f6);min-height:3px}
+.wcol i.low{background:rgba(147,197,253,.28)}
+.wcol span{font-size:11px;color:var(--dim)}
+.wcol.cur span{color:#93c5fd;font-weight:600}
+.agenda{margin-top:6px}
+.ag-day{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag-day:last-child{border-bottom:0}
+.ag-date{width:44px;flex:none;text-align:center}
+.ag-date b{display:block;font-size:20px;font-weight:300;line-height:1}
+.ag-date span{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.ag-list{flex:1;min-width:0;display:grid;gap:6px}
+.ag-it{display:flex;gap:8px;font-size:14.5px;align-items:baseline}
+.ag-it em{font-style:normal;font-size:12.5px;color:var(--v3);width:40px;flex:none;font-variant-numeric:tabular-nums}
+.ag-it.dl em{color:#fcd34d}
+.ag-it.done{color:var(--dim);text-decoration:line-through}
+.mail{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mail:last-child{border-bottom:0}
+.mail .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(139,92,246,.2);color:var(--v3);font-weight:600;font-size:14px;flex:none}
+.mail .tx{min-width:0;flex:1}
+.mail .tx b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .tx p{font-size:13.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .tx small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail time{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.mail.unread .tx b{color:#fff;font-weight:600}
+.mail.unread .av{background:linear-gradient(135deg,var(--v),var(--vd));color:#fff}
+.unread-n{font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--v),var(--vd));padding:3px 9px;border-radius:99px}
+.mail-in{display:flex;gap:8px}
+.mail-in .field{flex:1}
 
 /* ---------- Tabbar ---------- */
 #tabbar{position:fixed;z-index:50;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:calc(100% - 24px);max-width:400px;height:68px;display:flex;padding:7px;border-radius:27px;
@@ -600,6 +684,7 @@ const I = {
   arrowDown:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   download:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></svg>',
   repeat:'<svg class="ico" viewBox="0 0 24 24"><path d="M17 3.5 20 6.5l-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5 4 17.5l3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></svg>',
+  mail:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>',
   dumbbell:'<svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
 };
 
@@ -623,8 +708,8 @@ const defaultLinks = name => { const m = DEFAULT_LINKS.find(([re]) => re.test(na
 function defaults(){
   const p = (name, color, repo) => ({ id: uid(), name, color, status:'aktiv', next:'', notes:'', link:'', repo: repo || '', logo: defaultLogo(name), deadline:'', links: defaultLinks(name) });
   return {
-    v:4, name:'Sam', weekGoal:4, waterGoal:8, water:{ d:'', n:0 },
-    fin:[], fixed:[], cutPrice:15,
+    v:5, name:'Sam', weekGoal:4, waterGoal:8, water:{ d:'', n:0 },
+    fin:[], fixed:[], cutPrice:15, areaCfg:{}, budget:0, waterLog:{}, email:'',
     todos:[{ id:uid(), text:'NYX zum Home-Bildschirm hinzufügen', done:false, focus:true, project:null, created:Date.now() }],
     supplements:[
       { id:uid(), name:'Kreatin', dose:'5 g', time:'m' },
@@ -663,6 +748,11 @@ function migrate(s){
     s.v = 3;
   }
   if (s.v < 4) { s.fin = s.fin || []; s.fixed = s.fixed || []; s.cutPrice = s.cutPrice || 15; s.v = 4; }
+  if (s.v < 5) {
+    s.areaCfg = s.areaCfg || {}; s.budget = s.budget || 0; s.email = s.email || '';
+    s.waterLog = s.waterLog || {}; if (s.water && s.water.d) s.waterLog[s.water.d] = s.water.n;
+    s.v = 5;
+  }
   /* Logos, die später dazukommen, automatisch setzen */
   (s.projects || []).forEach(p => { if (!p.logo) p.logo = defaultLogo(p.name); });
   return s;
@@ -703,7 +793,8 @@ function linkIcon(l){
   return s.includes('firebase') ? I.flame : s.includes('vercel') ? I.tri : s.includes('stripe') ? I.card : s.includes('insta') ? I.cam : s.includes('tiktok') ? I.music
     : s.includes('admin') ? I.shield : s.includes('github') ? I.branch : I.globe;
 }
-const waterN = () => S.water && S.water.d === dkey() ? S.water.n : 0;
+const waterN = (k = dkey()) => (S.waterLog && S.waterLog[k]) || 0;
+const setWater = n => { S.waterLog[dkey()] = Math.max(0, n); };
 function waterRow(){
   const n = waterN(), g = S.waterGoal;
   return `<div class="water"><div class="drops">${Array.from({ length:g }, (_, i) => `<button class="drop ${i < n ? 'on' : ''}" data-a="water-set" data-id="${i + 1}" aria-label="${i + 1} Gläser">${I.drop}</button>`).join('')}</div>
@@ -729,7 +820,27 @@ function finMonth(mk, area){
   const out = rows.filter(e => e.type === 'out').reduce((a,e) => a + e.amount, 0) + fx.reduce((a,f) => a + f.amount, 0);
   return { inc, out, saldo:inc - out, rows, fx, cuts: rows.filter(e => e.area === 'friseur' && e.type === 'in' && e.cat === 'Haarschnitt').length };
 }
-const areaIco = a => AREAS[a].logo ? `<img src="${AREAS[a].logo}" alt="">` : I[AREAS[a].icon];
+const acfg = k => (S.areaCfg && S.areaCfg[k]) || {};
+const aName = k => acfg(k).name || AREAS[k].name;
+const aLogo = k => acfg(k).logo || AREAS[k].logo || '';
+const areaIco = k => aLogo(k) ? `<img src="${esc(aLogo(k))}" alt="">` : I[AREAS[k].icon];
+const lastMonths = (mk, n) => { const [y, m] = mk.split('-').map(Number); return Array.from({ length:n }, (_, i) => mkey(new Date(y, m - 1 - (n - 1 - i), 1))); };
+const MSHORT = mk => MON[+mk.slice(5) - 1];
+function barsIO(mk, area){
+  const ms = lastMonths(mk, 6), d = ms.map(x => finMonth(x, area)), mx = Math.max(1, ...d.map(v => Math.max(v.inc, v.out)));
+  return `<div class="bars">${d.map((v, i) => `<div class="bcol ${ms[i] === mk ? 'cur' : ''}"><div class="bpair"><i class="bi" style="height:${v.inc / mx * 100}%"></i><i class="bo" style="height:${v.out / mx * 100}%"></i></div><span>${MSHORT(ms[i])}</span></div>`).join('')}</div>
+    <div class="blegend"><span><i style="background:#86efac"></i>Einnahmen</span><span><i style="background:#fda4af"></i>Ausgaben</span></div>`;
+}
+function finTable(rows){
+  if (!rows.length) return `<div class="empty"><b>Keine Buchungen.</b>Tippe oben auf Einnahme oder Ausgabe.</div>`;
+  const v = rows.reduce((a,e) => a + (e.type === 'in' ? e.amount : -e.amount), 0);
+  return `<table class="tbl"><thead><tr><th>Tag</th><th>Was</th><th>Betrag</th></tr></thead><tbody>
+    ${rows.map(e => `<tr data-a="fin-o" data-id="${e.id}" style="--ac:${AREAS[e.area].color}"><td class="d">${kdate(e.date).getDate()}.${kdate(e.date).getMonth() + 1}.</td>
+      <td class="n"><b>${esc(e.note || e.cat)}</b><small><i></i>${esc(aName(e.area))} · ${esc(e.cat)}${e.hours ? ' · ' + fmtN(e.hours) + ' Std' : ''}</small></td>
+      <td class="a ${e.type === 'in' ? 'pos' : 'neg2'}">${e.type === 'in' ? '+' : '−'}${eur(e.amount)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td></td><td>Summe</td><td class="a"><span class="${v >= 0 ? 'pos' : 'neg2'}">${v > 0 ? '+' : ''}${eur(v)}</span></td></tr></tfoot></table>`;
+}
+const monthRows = (mk, area) => S.fin.filter(e => e.date.slice(0, 7) === mk && (!area || e.area === area)).sort((a,b) => b.date.localeCompare(a.date) || b.created - a.created);
 
 /* Gym-Logik: Plan, abhaken, Woche */
 const todayLog = () => S.gymLog.find(l => l.d === dkey());
@@ -790,7 +901,8 @@ function ghLoad(repo, force){
     GH[repo] = { t:Date.now(), ok:1,
       info:{ name:r.full_name, lang:r.language, pushed:r.pushed_at, branch:r.default_branch, issues:r.open_issues_count, priv:r.private, url:r.html_url,
         stars:r.stargazers_count, forks:r.forks_count, desc:r.description || '',
-        home: r.homepage || (r.has_pages ? `https://${r.owner.login.toLowerCase()}.github.io/${r.name}/` : '') },
+        home: r.homepage || (r.has_pages ? `https://${r.owner.login.toLowerCase()}.github.io/${r.name}/` : ''),
+        created:r.created_at, size:r.size, topics:r.topics || [], license:r.license && r.license.spdx_id, watchers:r.subscribers_count || 0, pages:!!r.has_pages },
       commits:(Array.isArray(cm) ? cm : []).map(c => ({ msg:c.commit.message.split('\n')[0], date:c.commit.author && c.commit.author.date, sha:c.sha.slice(0,7), url:c.html_url })) };
   }).catch(e => { GH[repo] = { t:Date.now(), ok:0, err:e.message }; })
     .finally(() => { delete inflight[repo]; saveGH(); paintGH(); });
@@ -798,26 +910,43 @@ function ghLoad(repo, force){
 const LANGC = { JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#8b5cf6', Python:'#3572A5', Shell:'#89e051', Vue:'#41b883', Svelte:'#ff3e00', Dart:'#00B4AB', Swift:'#F05138', Kotlin:'#A97BFF' };
 function ghDetail(repo, force){
   if (!validRepo(repo)) return; const k = 'd:' + repo, c = GH[k];
-  if (!force && c && Date.now() - c.t < (c.ok ? 6e5 : 12e4)) return;
+  if (!force && c && Date.now() - c.t < (c.ok ? 9e5 : 12e4)) return;
   if (inflight[k]) return; inflight[k] = 1;
-  const since = new Date(Date.now() - 14 * 864e5).toISOString();
+  const since = new Date(Date.now() - 14 * 864e5).toISOString(), soft = (p, d) => ghFetch(p).catch(() => d);
   Promise.all([
-    ghFetch(`/repos/${repo}/commits?since=${since}&per_page=100`).catch(() => []),
-    ghFetch(`/repos/${repo}/languages`).catch(() => ({})),
-    ghFetch(`/repos/${repo}/pulls?state=open&per_page=5`).catch(() => []),
-    ghFetch(`/repos/${repo}/deployments?per_page=1`).then(d => d && d[0] ? ghFetch(`/repos/${repo}/deployments/${d[0].id}/statuses?per_page=1`).then(st => ({ env:d[0].environment, at:d[0].created_at, st:st[0] || null })) : null).catch(() => null),
-  ]).then(async ([cm, langs, prs, dep]) => {
+    soft(`/repos/${repo}/commits?since=${since}&per_page=100`, []),
+    soft(`/repos/${repo}/languages`, {}),
+    soft(`/repos/${repo}/pulls?state=open&per_page=5`, []),
+    soft(`/repos/${repo}/deployments?per_page=4`, []).then(ds => Promise.all((Array.isArray(ds) ? ds : []).slice(0, 4).map(d =>
+      soft(`/repos/${repo}/deployments/${d.id}/statuses?per_page=1`, []).then(st => ({ env:d.environment, ref:d.ref, sha:(d.sha || '').slice(0, 7), at:(st[0] && st[0].created_at) || d.created_at, state:st[0] ? st[0].state : 'pending', url:(st[0] && (st[0].environment_url || st[0].target_url)) || '' }))))),
+    soft(`/repos/${repo}/actions/runs?per_page=5`, { workflow_runs:[] }),
+    soft(`/repos/${repo}/branches?per_page=20`, []),
+    soft(`/repos/${repo}/contributors?per_page=6`, []),
+    soft(`/repos/${repo}/issues?state=open&per_page=10`, []),
+    soft(`/repos/${repo}/releases?per_page=3`, []),
+    soft(`/repos/${repo}/readme`, null),
+  ]).then(async ([cm, langs, prs, deps, runs, branches, contrib, issues, rels, readme]) => {
     cm = Array.isArray(cm) ? cm : [];
-    let latest = cm.slice(0, 5);
-    if (!latest.length) latest = await ghFetch(`/repos/${repo}/commits?per_page=5`).catch(() => []);
+    let latest = cm.slice(0, 6);
+    if (!latest.length) latest = await soft(`/repos/${repo}/commits?per_page=6`, []);
     const days = Array(14).fill(0), today = kdate(dkey());
     cm.forEach(c => { const d = c.commit.author && c.commit.author.date; if (!d) return; const i = 13 - Math.round((today - kdate(dkey(new Date(d)))) / 864e5); if (i >= 0 && i < 14) days[i]++; });
     const tot = Object.values(langs || {}).reduce((a,b) => a + b, 0);
+    let rd = '';
+    try { if (readme && readme.content) rd = decodeURIComponent(escape(atob(readme.content.replace(/\n/g, '')))); } catch(e){}
+    rd = rd.replace(/<[^>]+>/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#*_`>|]/g, '').replace(/\n{2,}/g, '\n').replace(/[ \t]+/g, ' ').trim().slice(0, 420);
+    const dep = deps && deps[0];
     GH[k] = { t:Date.now(), ok:1, days, n14:cm.length,
       commits:latest.map(c => ({ msg:c.commit.message.split('\n')[0], date:c.commit.author && c.commit.author.date, sha:c.sha.slice(0,7), url:c.html_url, who:(c.author && c.author.login) || (c.commit.author && c.commit.author.name) || '' })),
       langs: tot ? Object.entries(langs).map(([n,v]) => ({ n, p:v / tot * 100 })).filter(l => l.p >= 1).slice(0, 5) : [],
       prs:(Array.isArray(prs) ? prs : []).map(x => ({ n:x.number, title:x.title, url:x.html_url, at:x.created_at })),
-      dep: dep ? { env:dep.env, at:(dep.st && dep.st.created_at) || dep.at, state:dep.st ? dep.st.state : 'pending', url:(dep.st && (dep.st.environment_url || dep.st.target_url)) || '' } : null };
+      dep: dep || null, deps: deps || [],
+      runs:((runs && runs.workflow_runs) || []).map(r => ({ name:r.name, title:r.display_title || r.head_commit && r.head_commit.message || '', status:r.status, concl:r.conclusion, at:r.updated_at, url:r.html_url, branch:r.head_branch })),
+      branches:(Array.isArray(branches) ? branches : []).map(b => b.name),
+      contrib:(Array.isArray(contrib) ? contrib : []).map(c => ({ login:c.login, n:c.contributions, av:c.avatar_url, url:c.html_url })),
+      issues:(Array.isArray(issues) ? issues : []).filter(x => !x.pull_request).map(x => ({ n:x.number, title:x.title, url:x.html_url, at:x.created_at })),
+      rels:(Array.isArray(rels) ? rels : []).map(r => ({ tag:r.tag_name, name:r.name, at:r.published_at, url:r.html_url })),
+      readme:rd };
   }).catch(e => { GH[k] = { t:Date.now(), ok:0, err:e.message }; })
     .finally(() => { delete inflight[k]; saveGH(); paintGH(); });
 }
@@ -857,18 +986,30 @@ function ghFull(repo){
         <div class="act-l"><span>${dayLbl(13)}</span><span>heute</span></div></div>
       ${dep ? `<div class="gh-sec"><div class="gh-sec-h"><span>${I.rocket}Deployment</span></div>
         ${dep.url ? `<a class="deploy" href="${esc(dep.url)}" target="_blank" rel="noopener">` : '<div class="deploy">'}<span class="csdot ${depCls}"></span><div>${depTxt}<span>${esc(dep.env || '')} · ${relTime(dep.at)}</span></div>${dep.url ? I.ext + '</a>' : '</div>'}</div>` : ''}
+      ${d.deps.length > 1 ? `<div class="gh-sec"><div class="gh-sec-h"><span>Frühere Deployments</span></div>${d.deps.slice(1).map(x => { const cl = x.state === 'success' ? 'on' : /fail|error/.test(x.state) ? 'bad' : x.state === 'inactive' ? '' : 'wait';
+        return `<a class="deploy" style="padding:5px 0" href="${esc(x.url || '#')}" target="_blank" rel="noopener"><span class="csdot ${cl}"></span><div>${x.state === 'success' ? 'Erfolgreich' : x.state === 'inactive' ? 'Ersetzt' : /fail|error/.test(x.state) ? 'Fehlgeschlagen' : 'Läuft…'}<span>${esc(x.env || '')}${x.sha ? ' · ' + x.sha : ''} · ${relTime(x.at)}</span></div></a>`; }).join('')}</div>` : ''}
+      ${d.runs.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>${I.refresh}Actions</span><b>${d.runs.filter(r => r.concl === 'success').length}/${d.runs.length} grün</b></div>${d.runs.map(r => {
+        const cl = r.status !== 'completed' ? 'wait' : r.concl === 'success' ? 'on' : r.concl === 'skipped' || r.concl === 'cancelled' ? '' : 'bad';
+        return `<a class="deploy" style="padding:5px 0" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="csdot ${cl}"></span><div>${esc(r.name)}<span>${esc((r.title || '').split('\n')[0]).slice(0, 60)} · ${relTime(r.at)}</span></div></a>`; }).join('')}</div>` : ''}
       ${d.langs.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Sprachen</span></div>
         <div class="langbar">${d.langs.map(l => `<i style="width:${l.p}%;background:${LANGC[l.n] || '#a78bfa'}"></i>`).join('')}</div>
         <div class="langs">${d.langs.map(l => `<span style="--lc:${LANGC[l.n] || '#a78bfa'}">${esc(l.n)} ${Math.round(l.p)}%</span>`).join('')}</div></div>` : ''}
+      ${d.issues.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Issues</span><b>${d.issues.length} offen</b></div>${d.issues.slice(0, 5).map(x => `<a class="pr-row" href="${esc(x.url)}" target="_blank" rel="noopener"><span>#${x.n}</span>${esc(x.title)}</a>`).join('')}</div>` : ''}
       <div class="gh-sec"><div class="gh-sec-h"><span>${I.pr}Pull Requests</span><b>${d.prs.length ? d.prs.length + ' offen' : 'keine offen'}</b></div>
         ${d.prs.map(x => `<a class="pr-row" href="${esc(x.url)}" target="_blank" rel="noopener"><span>#${x.n}</span>${esc(x.title)}</a>`).join('')}</div>
+      ${d.branches.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>${I.branch}Branches</span><b>${d.branches.length}${d.branches.length >= 20 ? '+' : ''}</b></div><div class="gh-meta" style="margin:0">${d.branches.slice(0, 8).map(b => `<span>${esc(b)}</span>`).join('')}</div></div>` : ''}
+      ${d.contrib.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Mitwirkende</span></div>${d.contrib.map(c => `<a class="deploy" style="padding:5px 0" href="${esc(c.url)}" target="_blank" rel="noopener"><img src="${esc(c.av)}&s=64" alt="" style="width:26px;height:26px;border-radius:50%"><div>${esc(c.login)}<span>${c.n} Commits</span></div></a>`).join('')}</div>` : ''}
+      ${d.rels.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Releases</span></div>${d.rels.map(r => `<a class="pr-row" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.tag)}</span>${esc(r.name || r.tag)} · ${relTime(r.at)}</a>`).join('')}</div>` : ''}
       ${d.commits.length ? `<div class="gh-sec"><div class="gh-sec-h"><span>Letzte Commits</span></div><div class="commits" style="margin:0">${d.commits.map(m => `<a class="cm" href="${esc(m.url)}" target="_blank" rel="noopener"><i></i><div><p>${esc(m.msg)}</p><span>${m.sha} · ${relTime(m.date)}${m.who ? ' · ' + esc(m.who) : ''}</span></div></a>`).join('')}</div></div>` : ''}`;
   } else if (d && !d.ok) det = '';
   return `<div class="gh-top"><a class="gh-name" href="${esc(i.url)}" target="_blank" rel="noopener">${I.branch}<span>${esc(i.name)}</span>${I.ext}</a>
       <button class="icon-sm" data-a="gh-refresh" data-id="${esc(repo)}" aria-label="Aktualisieren">${I.refresh}</button></div>
     ${i.desc ? `<p class="ghhint" style="margin-top:6px">${esc(i.desc)}</p>` : ''}
-    <div class="gh-meta"><span>Push ${relTime(i.pushed)}</span>${i.lang ? `<span>${esc(i.lang)}</span>` : ''}<span>${esc(i.branch)}</span>${i.priv ? '<span>Privat</span>' : ''}${i.issues ? `<span>${i.issues} Issues/PRs</span>` : ''}${i.stars ? `<span>★ ${i.stars}</span>` : ''}</div>
+    <div class="gh-meta"><span>Push ${relTime(i.pushed)}</span>${i.lang ? `<span>${esc(i.lang)}</span>` : ''}<span>${esc(i.branch)}</span>${i.priv ? '<span>Privat</span>' : '<span>Öffentlich</span>'}${i.issues ? `<span>${i.issues} Issues/PRs</span>` : ''}${i.stars ? `<span>★ ${i.stars}</span>` : ''}${i.forks ? `<span>${i.forks} Forks</span>` : ''}
+      ${i.size ? `<span>${i.size > 1024 ? fmtN(Math.round(i.size / 102.4) / 10) + ' MB' : i.size + ' KB'}</span>` : ''}${i.created ? `<span>seit ${new Date(i.created).toLocaleDateString('de-DE', { month:'short', year:'numeric' })}</span>` : ''}${i.license && i.license !== 'NOASSERTION' ? `<span>${esc(i.license)}</span>` : ''}${i.pages ? '<span>GitHub Pages</span>' : ''}${(i.topics || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
+    ${i.home ? `<a class="deploy" style="margin-top:10px" href="${esc(i.home)}" target="_blank" rel="noopener"><span class="csdot on"></span><div>Live-Seite<span>${esc(host(i.home))}</span></div>${I.ext}</a>` : ''}
     ${det}
+    ${d && d.ok && d.readme ? `<div class="gh-sec"><div class="gh-sec-h"><span>README</span></div><p class="ghhint" style="white-space:pre-line">${esc(d.readme)}${d.readme.length >= 420 ? '…' : ''}</p></div>` : ''}
     <div class="gh-sec"><div class="gh-sec-h"><span>${I.code}Codespaces</span></div>${csBlock(repo)}</div>`;
 }
 function csBlock(repo){
@@ -889,6 +1030,70 @@ function paintGH(){
 function ghKick(){
   const els = document.querySelectorAll('[data-gh]'); if (!els.length) return;
   els.forEach(el => { ghLoad(el.dataset.gh); if (el.dataset.mode !== 'mini') ghDetail(el.dataset.gh); }); csLoad();
+}
+
+/* =================== E-Mail (Gmail nur lesen) =================== */
+const GCID = 'nyx.gcid', GTOK = 'nyx.gtok', GMAIL = 'nyx.gmail';
+const ls = { get:k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }, set:(k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} } };
+const isGmail = e => /@(gmail|googlemail)\.com$/i.test(e || '');
+const gTok = () => { try { const t = JSON.parse(ls.get(GTOK)); return t && t.exp > Date.now() + 60e3 ? t.tok : ''; } catch(e){ return ''; } };
+let MAIL = (() => { try { return JSON.parse(ls.get(GMAIL)) || null; } catch(e){ return null; } })();
+(function catchOAuth(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('access_token') && h.get('state') === 'nyxgmail') {
+    ls.set(GTOK, JSON.stringify({ tok:h.get('access_token'), exp:Date.now() + (+h.get('expires_in') || 3600) * 1000 }));
+    history.replaceState(null, '', location.pathname + location.search); window.__mailFresh = true;
+  } else if (h.get('error') && h.get('state') === 'nyxgmail') { history.replaceState(null, '', location.pathname + location.search); window.__mailErr = h.get('error'); }
+})();
+function gmailConnect(){
+  const cid = ls.get(GCID); if (!cid) { settingsSheet(); return; }
+  const q = new URLSearchParams({ client_id:cid, redirect_uri:location.origin + location.pathname, response_type:'token', scope:'https://www.googleapis.com/auth/gmail.readonly', state:'nyxgmail', include_granted_scopes:'true', prompt:'select_account' });
+  if (S.email) q.set('login_hint', S.email);
+  location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
+}
+let mailBusy = false;
+async function mailLoad(force){
+  const tok = gTok(); if (!tok || mailBusy) return;
+  if (!force && MAIL && Date.now() - MAIL.t < 12e4) return;
+  mailBusy = true;
+  const g = p => fetch('https://gmail.googleapis.com/gmail/v1/users/me/' + p, { headers:{ Authorization:'Bearer ' + tok } }).then(r => { if (r.status === 401) { ls.set(GTOK, ''); throw new Error('401'); } if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+  try {
+    const [lab, list] = await Promise.all([g('labels/INBOX'), g('messages?labelIds=INBOX&maxResults=15')]);
+    const msgs = await Promise.all((list.messages || []).map(m => g(`messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date`)));
+    const hd = (m, n) => ((m.payload && m.payload.headers || []).find(h => h.name === n) || {}).value || '';
+    MAIL = { t:Date.now(), unread:lab.messagesUnread || 0, total:lab.messagesTotal || 0, items:msgs.map(m => {
+      const from = hd(m, 'From'), name = (from.match(/^"?([^"<]+?)"?\s*</) || [])[1] || from.replace(/<.*>/, '').trim() || from;
+      return { id:m.id, th:m.threadId, from:name, subj:hd(m, 'Subject') || '(kein Betreff)', snip:(m.snippet || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'), at:+m.internalDate, unread:(m.labelIds || []).includes('UNREAD') }; }) };
+    ls.set(GMAIL, JSON.stringify(MAIL));
+  } catch(e){ if (e.message !== '401') toast('Postfach konnte nicht geladen werden', 'x'); }
+  mailBusy = false; refresh();
+}
+const mailTime = ts => { const d = new Date(ts); return dkey(d) === dkey() ? d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' }) : d.toLocaleDateString('de-DE', { day:'numeric', month:'short' }); };
+const mailOpenUrl = m => `https://mail.google.com/mail/u/0/#inbox/${m.th}`;
+const inboxUrl = () => isGmail(S.email) ? 'googlegmail://' : 'message://';
+function mailItem(m){
+  return `<a class="mail ${m.unread ? 'unread' : ''}" href="${mailOpenUrl(m)}" target="_blank" rel="noopener"><span class="av">${esc(initials(m.from))}</span>
+    <div class="tx"><b>${esc(m.from)}</b><p>${esc(m.subj)}</p><small>${esc(m.snip)}</small></div><time>${mailTime(m.at)}</time></a>`;
+}
+function mailCard(){
+  if (!S.email) return `<section class="card"><div class="card-h"><span class="card-t">E-Mail</span></div>
+    <p class="ghhint" style="margin-bottom:10px">Trag deine E-Mail-Adresse ein, dann hast du dein Postfach hier im Blick.</p>
+    <div class="mail-in"><input class="field" id="mailIn" type="email" inputmode="email" placeholder="du@gmail.com" autocomplete="email" autocapitalize="off" data-enter="mail-save"><button class="addbtn" data-a="mail-save" aria-label="Speichern">${I.check}</button></div></section>`;
+  const tok = gTok(), items = (MAIL && MAIL.items) || [];
+  const head = `<div class="card-h"><span class="card-t">Postfach</span>${tok && MAIL ? `<span class="unread-n">${MAIL.unread} ungelesen</span>` : `<span class="mini">${esc(S.email)}</span>`}</div>`;
+  if (tok || (MAIL && items.length && isGmail(S.email))) {
+    return `<section class="card">${head}${items.length ? items.slice(0, 4).map(mailItem).join('') : '<div class="ghload">Lade E-Mails…</div>'}
+      <div class="gh-btns"><button class="ghbtn" data-a="mail-all">Alle anzeigen</button>${tok ? `<button class="ghbtn" data-a="mail-refresh">${I.refresh.replace('class="ico"', 'class="ico" style="width:15px;height:15px;margin-right:6px"')}Aktualisieren</button>` : `<button class="ghbtn v" data-a="mail-connect">Neu verbinden</button>`}</div></section>`;
+  }
+  return `<section class="card">${head}
+    <div class="gh-btns" style="margin-top:0"><a class="ghbtn v" href="${inboxUrl()}">Postfach öffnen</a>${isGmail(S.email) ? `<button class="ghbtn" data-a="mail-connect">E-Mails hier zeigen</button>` : ''}</div></section>`;
+}
+function mailSheet(){
+  openSheet({ render(){ const items = (MAIL && MAIL.items) || [];
+    return `<div class="av-hero" style="--ac:#a78bfa"><span class="av-ico">${I.mail}</span><div style="min-width:0"><h2>Postfach</h2><div class="pv-sub"><span>${esc(S.email)}</span>${MAIL ? `<span class="unread-n">${MAIL.unread} ungelesen</span>` : ''}</div></div></div>
+      <div class="pv-actions"><a class="pvbtn v" href="${inboxUrl()}">${I.ext}In Gmail öffnen</a>${gTok() ? `<button class="pvbtn" data-a="mail-refresh">${I.refresh}Aktualisieren</button>` : `<button class="pvbtn" data-a="mail-connect">Neu verbinden</button>`}</div>
+      <section class="card">${items.length ? items.map(mailItem).join('') : '<p class="ghhint">Keine E-Mails geladen.</p>'}</section>
+      ${MAIL ? `<p class="hint" style="text-align:center">Stand ${new Date(MAIL.t).toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' })} · nur lesen, NYX verschickt nichts</p>` : ''}`; } });
 }
 
 /* =================== UI-Bausteine =================== */
@@ -989,6 +1194,8 @@ const pages = {
       <div class="qadd">${I.plus}<input id="qIn" placeholder="Aufgabe für heute…" enterkeyhint="done" data-enter="q-add" autocomplete="off"></div>
     </section>
 
+    ${mailCard()}
+
     <section class="card">
       <div class="card-h"><span class="card-t">Gym · Heute</span><button class="link" data-a="tab" data-id="gym">Plan</button></div>
       ${day ? `
@@ -1028,16 +1235,22 @@ const pages = {
     const groups = ['m','n','a'].map(t => [t, S.supplements.filter(s => s.time === t)]).filter(g => g[1].length);
     return `
     <h1 class="ptitle">Alltag</h1>
-    <p class="psub">${longDate(new Date())} · ${o.length} offen</p>
+    <p class="psub">${longDate(new Date())}</p>
+    <div class="tiles">
+      <button class="tile" style="--tc:#a78bfa" data-a="tasks-v"><i>${I.check}</i><b>${o.length}</b><span>Aufgaben offen</span></button>
+      <button class="tile" style="--tc:#93c5fd" data-a="water-v"><i>${I.drop.replace('<svg ', '<svg style="width:14px;height:16px;fill:currentColor" ')}</i><b>${waterN()}<small>/${S.waterGoal}</small></b><span>Gläser Wasser</span></button>
+      <button class="tile" style="--tc:#f0abfc" data-a="supp-v"><i>${I.spark}</i><b>${tk.length}<small>/${sT}</small></b><span>Supplements</span></button>
+    </div>
+    <div class="sec-h" style="margin-top:4px"><span class="card-t">Aufgaben</span><button class="link" data-a="tasks-v">Details</button></div>
     <div class="addrow"><input id="todoIn" class="field" placeholder="Neue Aufgabe…" enterkeyhint="done" data-enter="todo-add" autocomplete="off"><button class="addbtn" data-a="todo-add" aria-label="Aufgabe hinzufügen">${I.plus}</button></div>
     <section class="card">${o.length ? `<div class="list">${o.map(todoItem).join('')}</div>` : `<div class="empty"><b>Leer.</b>Keine offenen Aufgaben.</div>`}</section>
     ${dt.length ? `<button class="toggle-done ${ui.showDone ? 'open' : ''}" data-a="show-done">${I.chev}Heute erledigt (${dt.length})</button>
       ${ui.showDone ? `<section class="card"><div class="list">${dt.map(todoItem).join('')}</div></section>` : ''}` : ''}
 
-    <div class="sec-h"><span class="card-t">Wasser</span><span class="mini">${waterN()} / ${S.waterGoal} Gläser</span></div>
+    <div class="sec-h"><span class="card-t">Wasser</span><button class="link" data-a="water-v">Verlauf</button></div>
     <section class="card">${waterRow()}</section>
 
-    <div class="sec-h"><span class="card-t">Supplements</span><button class="link" data-a="supp-edit">Bearbeiten</button></div>
+    <div class="sec-h"><span class="card-t">Supplements</span><button class="link" data-a="supp-v">Verlauf</button></div>
     <section class="card">
       ${sT ? `<div class="card-h" style="margin-bottom:6px"><div class="big-n"><b>${tk.length}/${sT}</b><span>genommen</span></div>${streak ? `<span class="streak">${I.flame}${streak} Tag${streak > 1 ? 'e' : ''}</span>` : ''}</div>
       ${groups.map(([t, list]) => `<div class="sgroup"><div class="sgroup-h">${I[STIME[t][1]]}${STIME[t][0]}</div>
@@ -1119,17 +1332,22 @@ const pages = {
           <div class="tx" data-a="todo-o" data-id="${t.id}"><span class="t">${esc(t.text)}</span>${t.project && proj(t.project) ? `<span class="tag" style="--pc:${proj(t.project).color}"><span class="pdot"></span>${esc(proj(t.project).name)}</span>` : ''}</div></div>`).join('')}
       ${!items.length && !dls.length && !gl ? `<div class="empty"><b>Nichts geplant.</b>Trag oben ein, was ${sel === tomorrowK ? 'morgen' : 'an dem Tag'} ansteht.</div>` : ''}
     </section>
-    ${undated ? `<button class="toggle-done" data-a="tab" data-id="daily">${I.chev}Dazu ${undated} Aufgabe${undated > 1 ? 'n' : ''} ohne Datum in Alltag</button>` : ''}`;
+    ${undated ? `<button class="toggle-done" data-a="tab" data-id="daily">${I.chev}Dazu ${undated} Aufgabe${undated > 1 ? 'n' : ''} ohne Datum in Alltag</button>` : ''}
+    ${(() => { const days = Array.from({ length:7 }, (_, i) => dkey(new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 1 + i)));
+      const rowsA = days.map(k => [k, dayTodos(k), S.projects.filter(p => p.deadline === k)]).filter(([, t, d]) => t.length || d.length);
+      return `<div class="sec-h"><span class="card-t">Danach · 7 Tage</span><span class="mini">${(n => n === 1 ? '1 Eintrag' : n + ' Einträge')(rowsA.reduce((a, r) => a + r[1].length, 0))}</span></div>
+      <section class="card agenda">${rowsA.length ? rowsA.map(([k, t, d]) => `<div class="ag-day" data-a="cal-day" data-id="${k}" role="button"><div class="ag-date"><b>${kdate(k).getDate()}</b><span>${['So','Mo','Di','Mi','Do','Fr','Sa'][kdate(k).getDay()]}</span></div>
+        <div class="ag-list">${d.map(p => `<div class="ag-it dl"><em>Frist</em>${esc(p.name)}</div>`).join('')}${t.map(x => `<div class="ag-it ${x.done ? 'done' : ''}"><em>${x.time || '–'}</em>${esc(x.text)}</div>`).join('')}</div></div>`).join('')
+        : '<p class="ghhint">Die nächsten 7 Tage sind noch frei.</p>'}</section>`; })()}`;
   },
 
   fin(){
     const mk = ui.finMonth || mkey(new Date()), M = finMonth(mk), cur = mk === mkey(new Date());
-    const fa = ui.finArea || '', rows = S.fin.filter(e => e.date.slice(0, 7) === mk && (!fa || e.area === fa)).sort((a,b) => b.date.localeCompare(a.date) || b.created - a.created);
-    const fxAll = fixedIn(mk), fxSum = fxAll.reduce((a,f) => a + f.amount, 0);
+    const rows = monthRows(mk), fxAll = fixedIn(mk), fxSum = fxAll.reduce((a,f) => a + f.amount, 0);
     return `
     <div class="row-h"><h1 class="ptitle">Finanzen</h1><button class="icon-btn" data-a="fin-export" aria-label="Als Excel exportieren">${I.download}</button></div>
     <div class="row-h" style="margin:8px 0 20px"><span class="psub" style="margin:0">Monat</span>
-      <div class="monthnav"><button class="icon-sm" data-a="fin-m" data-id="-1" style="transform:rotate(180deg)">${I.chev}</button><span>${mlabel(mk)}</span><button class="icon-sm" data-a="fin-m" data-id="1">${I.chev}</button></div></div>
+      <div class="monthnav"><button class="icon-sm" data-a="fin-m" data-id="-1" style="transform:rotate(180deg)" aria-label="Vorheriger Monat">${I.chev}</button><span>${mlabel(mk)}</span><button class="icon-sm" data-a="fin-m" data-id="1" aria-label="Nächster Monat">${I.chev}</button></div></div>
 
     <section class="card fin-hero">
       <span class="card-t">Saldo ${cur ? 'diesen Monat' : mlabel(mk)}</span>
@@ -1138,32 +1356,22 @@ const pages = {
     </section>
     <div class="fbtns"><button class="btn" data-a="fin-new" data-id="in">${I.arrowDown}Einnahme</button><button class="btn out" data-a="fin-new" data-id="out">${I.arrowUp}Ausgabe</button></div>
 
-    <div class="sec-h" style="margin-top:6px"><span class="card-t">Bereiche</span>${fa ? `<button class="link" data-a="fin-area" data-id="">Alle zeigen</button>` : ''}</div>
-    <div class="areas">${Object.entries(AREAS).map(([k, a]) => { const x = finMonth(mk, k); return `
-      <div class="area ${fa === k ? 'on' : ''}" style="--ac:${a.color}" data-a="fin-area" data-id="${k}" role="button">
+    <div class="sec-h" style="margin-top:6px"><span class="card-t">Bereiche</span><span class="mini">antippen für Details</span></div>
+    <div class="areas">${Object.keys(AREAS).map(k => { const x = finMonth(mk, k); return `
+      <div class="area" style="--ac:${AREAS[k].color}" data-a="area-o" data-id="${k}" role="button">
         <span class="area-ico">${areaIco(k)}</span>
-        <div class="tx"><b>${a.name}</b><small>${k === 'friseur' ? `${x.cuts} Schnitt${x.cuts === 1 ? '' : 'e'}` : k === 'bella' ? 'Lohn & Trinkgeld' : 'Alltag & Fixkosten'}</small></div>
-        ${k === 'friseur' && cur ? `<button class="quickcut" data-a="fin-cut" aria-label="Haarschnitt eintragen">+${eur(S.cutPrice).replace(',00', '')}</button>` : ''}
+        <div class="tx"><b>${esc(aName(k))}</b><small>${k === 'friseur' ? `${x.cuts} Schnitt${x.cuts === 1 ? '' : 'e'}` : k === 'bella' ? (() => { const h = x.rows.reduce((a,e) => a + (e.hours || 0), 0); return h ? `${fmtN(h)} Std gearbeitet` : 'Lohn & Trinkgeld'; })() : S.budget ? `Budget ${eurS(S.budget)}` : 'Alltag & Fixkosten'}</small></div>
+        ${k === 'friseur' && cur ? `<button class="quickcut" data-a="fin-cut" aria-label="Haarschnitt eintragen">+${eurS(S.cutPrice)}</button>` : ''}
         <div class="sum"><b class="${x.saldo >= 0 ? 'pos' : 'neg2'}">${x.saldo > 0 ? '+' : ''}${eur(x.saldo)}</b><small>+${eurS(x.inc)} · −${eurS(x.out)}</small></div>
       </div>`; }).join('')}</div>
 
-    <div class="sec-h"><span class="card-t">Buchungen${fa ? ' · ' + AREAS[fa].name : ''}</span><span class="mini">${rows.length}</span></div>
-    <section class="card">
-      ${rows.length ? `<table class="tbl"><thead><tr><th>Tag</th><th>Was</th><th>Betrag</th></tr></thead><tbody>
-        ${rows.map(e => `<tr data-a="fin-o" data-id="${e.id}" style="--ac:${AREAS[e.area].color}"><td class="d">${kdate(e.date).getDate()}.${kdate(e.date).getMonth() + 1}.</td>
-          <td class="n"><b>${esc(e.note || e.cat)}</b><small><i></i>${AREAS[e.area].name} · ${esc(e.cat)}</small></td>
-          <td class="a ${e.type === 'in' ? 'pos' : 'neg2'}">${e.type === 'in' ? '+' : '−'}${eur(e.amount)}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td></td><td>Summe Buchungen</td><td class="a">${(() => { const v = rows.reduce((a,e) => a + (e.type === 'in' ? e.amount : -e.amount), 0); return `<span class="${v >= 0 ? 'pos' : 'neg2'}">${v > 0 ? '+' : ''}${eur(v)}</span>`; })()}</td></tr></tfoot></table>`
-      : `<div class="empty"><b>Noch keine Buchungen.</b>Tippe oben auf Einnahme oder Ausgabe.</div>`}
-    </section>
+    <section class="card"><div class="card-h"><span class="card-t">Verlauf · 6 Monate</span></div>${barsIO(mk)}</section>
+
+    <div class="sec-h"><span class="card-t">Alle Buchungen</span><span class="mini">${rows.length}</span></div>
+    <section class="card">${finTable(rows)}</section>
 
     <div class="sec-h"><span class="card-t">Fixkosten · monatlich</span><button class="link" data-a="fix-new">Hinzufügen</button></div>
-    <section class="card">
-      ${fxAll.length ? fxAll.map(f => `<div class="fixrow" style="--ac:${AREAS[f.area].color}"><span class="area-ico" style="width:34px;height:34px;border-radius:11px">${I.repeat}</span>
-          <div class="tx" style="flex:1"><span>${esc(f.name)}</span><small>${AREAS[f.area].name}</small></div><b class="neg2">−${eur(f.amount)}</b>
-          <button class="icon-sm" data-a="fix-del" data-id="${f.id}" aria-label="Löschen">${I.x}</button></div>`).join('') + `<div class="fixrow" style="justify-content:space-between"><span class="mini">Summe pro Monat</span><b class="neg2">−${eur(fxSum)}</b></div>`
-      : `<div class="empty" style="padding:8px">Handy, Abos, Gym-Mitgliedschaft … werden jeden Monat automatisch abgezogen.</div>`}
-    </section>
+    <section class="card">${fixList(fxAll, fxSum)}</section>
     <button class="btn ghost" data-a="fin-export">${I.download}Als Excel exportieren</button>`;
   },
 
@@ -1189,6 +1397,7 @@ const ui = { showDone:false, homeDay:null, newTime:'m', calDay:null, calMonth:nu
 const TABS = ['home','gym','daily','cal','projects','fin'];
 
 function renderView(animate){
+  if (tab === 'home' && gTok()) setTimeout(() => mailLoad(), 50);
   $('#view').innerHTML = `<div class="${animate ? 'anim' : ''}">${pages[tab]()}</div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.ring .prog').forEach(c => c.style.strokeDashoffset = c.dataset.to)));
   ghKick();
@@ -1260,6 +1469,50 @@ function todoSheet(id){
       <span class="lbl">Priorität</span>
       <button class="toggle ${t.focus ? 'on' : ''}" data-a="todo-f" data-id="${t.id}"><span>Fokus – oben auf Home</span><span class="sw"></span></button>
       <div style="margin-top:22px"><button class="txtbtn danger" data-a="todo-del" data-id="${t.id}">Aufgabe löschen</button></div>`;
+  }});
+}
+function dayKeys(n){ return Array.from({ length:n }, (_, i) => dkey(new Date(Date.now() - (n - 1 - i) * 864e5))); }
+function tasksView(){
+  openSheet({ render(){
+    const today = dkey(), ks = dayKeys(7), done7 = ks.map(k => S.todos.filter(t => t.done && t.doneAt === k).length), mx = Math.max(1, ...done7);
+    const open = S.todos.filter(t => !t.done), late = open.filter(t => t.date && t.date < today), planned = open.filter(t => t.date && t.date > today).sort((a,b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    const wk = S.todos.filter(t => t.done && t.doneAt && kdate(t.doneAt) >= weekStart()).length;
+    return `<div class="av-hero" style="--ac:#a78bfa"><span class="av-ico">${I.check}</span><div><h2>Aufgaben</h2><div class="pv-sub"><span>${openTodos().length} für heute offen</span></div></div></div>
+      <div class="pv-stats"><div class="pv-stat"><b>${doneToday().length}</b><span>heute erledigt</span></div><div class="pv-stat"><b>${wk}</b><span>diese Woche</span></div><div class="pv-stat"><b class="${late.length ? 'warn' : ''}">${late.length}</b><span>überfällig</span></div></div>
+      <section class="card"><div class="card-h"><span class="card-t">Erledigt · 7 Tage</span></div>
+        <div class="wbars">${done7.map((v, i) => `<div class="wcol ${ks[i] === today ? 'cur' : ''}"><i style="height:${v / mx * 100}%;background:linear-gradient(180deg,#ddd6fe,#7c3aed)"></i><span>${['So','Mo','Di','Mi','Do','Fr','Sa'][kdate(ks[i]).getDay()]}</span></div>`).join('')}</div></section>
+      ${late.length ? `<span class="lbl">Überfällig</span><section class="card"><div class="list">${late.map(t => todoItem(t)).join('')}</div></section>` : ''}
+      <div class="sec-h" style="margin:22px 2px 9px"><span class="card-t">Geplant</span><button class="link" data-a="go-cal">Kalender</button></div>
+      <section class="card">${planned.length ? `<div class="list">${planned.slice(0, 12).map(t => todoItem(t)).join('')}</div>` : '<p class="ghhint">Nichts geplant. Im Kalender kannst du Aufgaben für morgen und die nächsten Tage eintragen.</p>'}</section>
+      <span class="lbl">Ohne Datum</span>
+      <section class="card">${open.filter(t => !t.date).length ? `<div class="list">${open.filter(t => !t.date).map(t => todoItem(t)).join('')}</div>` : '<p class="ghhint">Alles hat ein Datum oder ist erledigt.</p>'}</section>`;
+  }});
+}
+function waterView(){
+  openSheet({ render(){
+    const ks = dayKeys(7), v = ks.map(k => waterN(k)), g = S.waterGoal, mx = Math.max(g, ...v), avg = v.reduce((a,b) => a + b, 0) / 7;
+    let streak = 0; for (let i = 6; i >= 0; i--) { if (v[i] >= g) streak++; else if (i < 6) break; }
+    return `<div class="av-hero" style="--ac:#93c5fd"><span class="av-ico">${I.drop.replace('<svg ', '<svg style="width:28px;height:34px;fill:currentColor" ')}</span><div><h2>Wasser</h2><div class="pv-sub"><span>${waterN()} von ${g} Gläsern heute</span></div></div></div>
+      <section class="card">${waterRow()}</section>
+      <div class="pv-stats"><div class="pv-stat"><b>${fmtN(Math.round(avg * 10) / 10)}</b><span>Ø pro Tag</span></div><div class="pv-stat"><b>${v.filter(x => x >= g).length}/7</b><span>Ziel erreicht</span></div><div class="pv-stat"><b>${streak}</b><span>Tage in Folge</span></div></div>
+      <section class="card"><div class="card-h"><span class="card-t">Letzte 7 Tage</span><span class="mini">${fmtN(waterN() * .25)} l heute</span></div>
+        <div class="wbars"><div class="goal" style="bottom:${g / mx * 100 * .8 + 20 * .2}%"></div>${v.map((x, i) => `<div class="wcol ${i === 6 ? 'cur' : ''}"><i class="${x < g ? 'low' : ''}" style="height:${x / mx * 80}%"></i><span>${['So','Mo','Di','Mi','Do','Fr','Sa'][kdate(ks[i]).getDay()]}</span></div>`).join('')}</div></section>
+      <span class="lbl">Trinkziel</span>
+      <div class="stepper"><button data-a="wgoal" data-id="-1">−</button><b>${g} Gläser · ${fmtN(g * .25)} l</b><button data-a="wgoal" data-id="1">+</button></div>`;
+  }});
+}
+function suppView(){
+  openSheet({ render(){
+    const ks = dayKeys(14), tk = takenToday(), streak = suppStreak();
+    const pct = s0 => Math.round(ks.filter(k => (S.suppLog[k] || []).includes(s0.id)).length / 14 * 100);
+    return `<div class="av-hero" style="--ac:#f0abfc"><span class="av-ico">${I.spark}</span><div><h2>Supplements</h2><div class="pv-sub"><span>${tk.length} von ${S.supplements.length} heute</span>${streak ? `<span class="streak">${I.flame}${streak} Tage komplett</span>` : ''}</div></div></div>
+      <div class="pv-actions"><button class="pvbtn v" data-a="supp-new">${I.plus}Hinzufügen</button><button class="pvbtn" data-a="supp-edit">${I.pencil}Bearbeiten</button></div>
+      <section class="card"><div class="card-h"><span class="card-t">Letzte 14 Tage</span><span class="mini">heute rechts</span></div>
+        ${S.supplements.length ? S.supplements.map(s0 => `<div class="srow2"><div class="top"><b>${esc(s0.name)}</b><span>${esc(s0.dose)} · ${pct(s0)}%</span></div>
+          <div class="hist14">${ks.map(k => `<i class="${(S.suppLog[k] || []).includes(s0.id) ? 'on' : ''}"></i>`).join('')}</div></div>`).join('') : '<p class="ghhint">Noch keine Supplements angelegt.</p>'}
+      </section>
+      <span class="lbl">Heute abhaken</span>
+      <section class="card">${S.supplements.map(s0 => `<button class="srow ${tk.includes(s0.id) ? 'on' : ''}" data-a="supp-t" data-id="${s0.id}"><span class="chk">${I.check}</span><span class="tx">${esc(s0.name)}<small>${esc(s0.dose)} · ${STIME[s0.time][0]}</small></span></button>`).join('') || '<p class="ghhint">–</p>'}</section>`;
   }});
 }
 function suppSheet(focusNew){
@@ -1357,6 +1610,74 @@ function projSheet(id, isNew){
       <button class="txtbtn danger" data-a="proj-del" data-id="${p.id}" style="margin-top:8px">Projekt löschen</button></div>`;
   }});
 }
+function fixList(fxAll, fxSum){
+  return fxAll.length ? fxAll.map(f => `<div class="fixrow" style="--ac:${AREAS[f.area].color}"><span class="area-ico" style="width:34px;height:34px;border-radius:11px">${I.repeat}</span>
+      <div class="tx" style="flex:1"><span>${esc(f.name)}</span><small>${esc(aName(f.area))}</small></div><b class="neg2">−${eur(f.amount)}</b>
+      <button class="icon-sm" data-a="fix-del" data-id="${f.id}" aria-label="Löschen">${I.x}</button></div>`).join('') + `<div class="fixrow" style="justify-content:space-between"><span class="mini">Summe pro Monat</span><b class="neg2">−${eur(fxSum)}</b></div>`
+    : `<div class="empty" style="padding:8px">Handy, Abos, Gym-Mitgliedschaft … werden jeden Monat automatisch abgezogen.</div>`;
+}
+function areaView(k){
+  openSheet({ render(){
+    const mk = ui.finMonth || mkey(new Date()), cur = mk === mkey(new Date()), x = finMonth(mk, k), A0 = AREAS[k], rows = monthRows(mk, k);
+    const fx = fixedIn(mk).filter(f => f.area === k), fxSum = fx.reduce((a,f) => a + f.amount, 0);
+    let tiles = '', extra = '';
+    if (k === 'friseur') {
+      const cuts = x.rows.filter(e => e.type === 'in' && /schnitt|bart/i.test(e.cat)), avg = cuts.length ? cuts.reduce((a,e) => a + e.amount, 0) / cuts.length : 0;
+      const kunden = {}; S.fin.filter(e => e.area === 'friseur' && e.type === 'in' && e.note).forEach(e => { const n = e.note.split(/\s[–-]\s|,/)[0].trim(); if (!n) return; const o = kunden[n] = kunden[n] || { n, c:0, sum:0, last:'' }; o.c++; o.sum += e.amount; if (e.date > o.last) o.last = e.date; });
+      const top = Object.values(kunden).sort((a,b) => b.c - a.c || b.sum - a.sum).slice(0, 6);
+      tiles = `<div class="pv-stat"><b>${x.cuts}</b><span>${x.cuts === 1 ? 'Schnitt' : 'Schnitte'}</span></div><div class="pv-stat"><b>${avg ? eurS(avg) : '–'}</b><span>Ø pro Kunde</span></div><div class="pv-stat"><b class="${x.saldo < 0 ? 'warn' : ''}">${eurS(x.saldo)}</b><span>Gewinn</span></div>`;
+      extra = `<span class="lbl">Stammkunden</span><section class="card" style="--ac:${A0.color}">${top.length ? top.map(c => `<div class="kunde"><span class="av">${esc(initials(c.n))}</span><div class="tx" style="flex:1"><span>${esc(c.n)}</span><small>${c.c}× · zuletzt ${rel(c.last)}</small></div><b>${eurS(c.sum)}</b></div>`).join('')
+          : '<p class="ghhint">Schreib beim Kassieren den Namen in die Notiz (z. B. „Ali – Fade“), dann siehst du hier deine Stammkunden.</p>'}</section>
+        <span class="lbl">Preis pro Haarschnitt</span><div class="stepper"><button data-a="cutp" data-id="-1">−</button><b>${eur(S.cutPrice)}</b><button data-a="cutp" data-id="1">+</button></div>`;
+    } else if (k === 'bella') {
+      const h = x.rows.reduce((a,e) => a + (e.hours || 0), 0), lohn = x.rows.filter(e => e.type === 'in' && e.cat === 'Lohn').reduce((a,e) => a + e.amount, 0), tip = x.rows.filter(e => e.type === 'in' && e.cat === 'Trinkgeld').reduce((a,e) => a + e.amount, 0);
+      tiles = `<div class="pv-stat"><b>${eurS(x.inc)}</b><span>verdient</span></div><div class="pv-stat"><b>${h ? fmtN(h) : '–'}</b><span>Stunden</span></div><div class="pv-stat"><b>${h ? eurS(x.inc / h) : '–'}</b><span>pro Stunde</span></div>`;
+      const pj = S.projects.find(p => /bella/i.test(p.name));
+      extra = `<span class="lbl">Aufteilung</span><section class="card"><div class="catrow"><span>Lohn</span><b style="color:#bbf7d0">${eur(lohn)}</b></div><div class="catrow"><span>Trinkgeld</span><b style="color:#bbf7d0">${eur(tip)}</b></div><div class="catrow"><span>Sonstiges</span><b style="color:#bbf7d0">${eur(x.inc - lohn - tip)}</b></div></section>
+        ${pj ? `<span class="lbl">Projekt & Website</span><button class="linkcard" data-a="proj-o" data-id="${pj.id}">${plogo(pj)}<div class="tx" style="flex:1;min-width:0"><b>${esc(pj.name)} – Website & System</b>${validRepo(pj.repo) ? `<div class="ghmini" data-gh="${esc(pj.repo)}" data-mode="mini" style="border:0;margin:4px 0 0;padding:0">${ghMini(pj.repo)}</div>` : '<small>Projekt öffnen</small>'}</div>${I.chev}</button>` : ''}`;
+    } else {
+      const outs = {}; x.rows.filter(e => e.type === 'out').forEach(e => outs[e.cat] = (outs[e.cat] || 0) + e.amount); if (fxSum) outs['Fixkosten'] = fxSum;
+      const cats = Object.entries(outs).sort((a,b) => b[1] - a[1]), mx = cats.length ? cats[0][1] : 1, left = S.budget - x.out;
+      tiles = `<div class="pv-stat"><b class="warn">${eurS(x.out)}</b><span>ausgegeben</span></div><div class="pv-stat"><b>${cats.length ? esc(cats[0][0]) : '–'}</b><span>größter Posten</span></div><div class="pv-stat"><b class="${S.budget && left < 0 ? 'warn' : ''}">${S.budget ? eurS(left) : '–'}</b><span>${S.budget ? 'Budget übrig' : 'kein Budget'}</span></div>`;
+      extra = `<span class="lbl">Monatsbudget</span><section class="card budget ${S.budget && left < 0 ? 'over' : ''}">
+          ${S.budget ? `<div class="card-h" style="margin:0"><span>${eurS(x.out)} von ${eurS(S.budget)}</span><span class="mini">${left >= 0 ? 'noch ' + eurS(left) : eurS(-left) + ' drüber'}</span></div><div class="bar"><i style="width:${Math.min(100, x.out / S.budget * 100)}%"></i></div>` : '<p class="ghhint" style="margin-bottom:10px">Setz dir ein Limit für private Ausgaben pro Monat.</p>'}
+          <div class="stepper"><button data-a="budget" data-id="-50">−</button><b>${S.budget ? eurS(S.budget) + ' / Monat' : 'Kein Budget'}</b><button data-a="budget" data-id="50">+</button></div></section>
+        <span class="lbl">Wofür geht's raus</span><section class="card">${cats.length ? cats.map(([c, v]) => `<div class="catrow"><span>${esc(c)}</span><b>−${eur(v)}</b><div class="bar"><i style="width:${v / mx * 100}%"></i></div></div>`).join('') : '<p class="ghhint">Noch keine Ausgaben in diesem Monat.</p>'}</section>`;
+    }
+    return `<div class="av-hero" style="--ac:${A0.color}"><span class="av-ico">${areaIco(k)}</span><div style="min-width:0"><h2>${esc(aName(k))}</h2>
+        <div class="pv-sub"><span>${mlabel(mk)}</span><span class="${x.saldo >= 0 ? 'pos' : 'neg2'}">${x.saldo > 0 ? '+' : ''}${eur(x.saldo)}</span></div></div></div>
+      <div class="pv-actions">${k === 'friseur' && cur ? `<button class="pvbtn v" data-a="fin-cut">${I.scissors}+ Schnitt</button>` : ''}
+        <button class="pvbtn ${k !== 'friseur' ? 'v' : ''}" data-a="fin-new" data-id="in" data-area="${k}">${I.arrowDown}Einnahme</button>
+        <button class="pvbtn" data-a="fin-new" data-id="out" data-area="${k}">${I.arrowUp}Ausgabe</button>
+        <button class="pvbtn" style="flex:0 0 44px" data-a="area-edit" data-id="${k}" aria-label="Bearbeiten">${I.pencil}</button></div>
+      <div class="pv-stats">${tiles}</div>
+      <section class="card"><div class="card-h"><span class="card-t">Verlauf · 6 Monate</span></div>${barsIO(mk, k)}</section>
+      ${extra}
+      <span class="lbl">Buchungen · ${mlabel(mk)}</span><section class="card">${finTable(rows)}</section>
+      <div class="sec-h" style="margin:22px 2px 9px"><span class="card-t">Fixkosten</span><button class="link" data-a="fix-new" data-area="${k}">Hinzufügen</button></div><section class="card">${fixList(fx, fxSum)}</section>`;
+  }});
+}
+function areaEdit(k){
+  openSheet({ render(){ return `<p class="sh-s" style="margin:0">Bereich bearbeiten</p>
+    <input class="title-in" data-b="acfg" data-id="${k}" data-f="name" value="${esc(aName(k))}" placeholder="${esc(AREAS[k].name)}" autocomplete="off">
+    <span class="lbl">Logo</span>
+    <div class="logo-edit" style="--ac:${AREAS[k].color}"><span class="av-ico">${areaIco(k)}</span><div class="btns">
+      <button class="btn ghost" data-a="alogo-pick" data-id="${k}">${I.image}Logo wählen</button>
+      ${acfg(k).logo ? `<button class="txtbtn" style="padding:6px" data-a="alogo-rm" data-id="${k}">Logo entfernen</button>` : ''}</div></div>
+    <input type="file" id="logoFile" accept="image/*" hidden>
+    <div style="margin-top:22px"><button class="btn" data-a="close">${I.check}Fertig</button></div>`; } });
+}
+function pickImage(cb){
+  const f = $('#logoFile'); f.value = '';
+  f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader();
+    r.onload = () => { const img = new Image(); img.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+      const sc = Math.min(256 / img.width, 256 / img.height) * .9, w = img.width * sc, h = img.height * sc;
+      x.drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h); cb(c.toDataURL('image/jpeg', .9));
+    }; img.src = r.result; }; r.readAsDataURL(file); };
+  f.click();
+}
 function finSheet(id, type, area){
   const e0 = id && S.fin.find(x => x.id === id);
   const st = ui.finDraft = e0 ? { ...e0 } : { type, area: area || ui.finArea || 'privat', cat:'', amount:'', note:'', date:dkey() };
@@ -1368,9 +1689,10 @@ function finSheet(id, type, area){
       <p class="cur">Euro</p>
       <div class="seg" style="margin-top:16px"><button class="${d.type === 'in' ? 'on' : ''}" data-a="fd-type" data-id="in">Einnahme</button><button class="${d.type === 'out' ? 'on' : ''}" data-a="fd-type" data-id="out">Ausgabe</button></div>
       <span class="lbl">Bereich</span>
-      <div class="seg">${Object.entries(AREAS).map(([k, a]) => `<button class="${d.area === k ? 'on' : ''}" data-a="fd-area" data-id="${k}">${a.name}</button>`).join('')}</div>
+      <div class="seg">${Object.keys(AREAS).map(k => `<button class="${d.area === k ? 'on' : ''}" data-a="fd-area" data-id="${k}">${esc(aName(k))}</button>`).join('')}</div>
       <span class="lbl">Kategorie</span>
       <div class="pchips">${A0[d.type].map(c => `<button class="pchip ${d.cat === c ? 'on' : ''}" data-a="fd-cat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      ${d.area === 'bella' && d.type === 'in' ? `<span class="lbl">Stunden (optional)</span><input class="field" data-b="fd" data-f="hours" inputmode="decimal" value="${esc(d.hours || '')}" placeholder="z. B. 32" autocomplete="off">` : ''}
       <span class="lbl">Notiz</span>
       <input class="field" data-b="fd" data-f="note" value="${esc(d.note)}" placeholder="${d.area === 'friseur' ? 'z. B. Ali – Fade' : d.area === 'bella' ? 'z. B. Lohn November' : 'z. B. Döner, Netflix …'}" autocomplete="off">
       <span class="lbl">Datum</span>
@@ -1379,12 +1701,12 @@ function finSheet(id, type, area){
       ${e0 ? `<button class="txtbtn danger" data-a="fin-del" data-id="${e0.id}" style="margin-top:8px">Buchung löschen</button>` : ''}</div>`;
   }});
 }
-function fixSheet(){
-  ui.fixDraft = { name:'', amount:'', area:'privat' };
+function fixSheet(area){
+  ui.fixDraft = { name:'', amount:'', area: area || 'privat' };
   openSheet({ focus:'#fxName', render(){ const d = ui.fixDraft; return `<h3 class="sh-t">Fixkosten</h3><p class="sh-s">Wird ab diesem Monat jeden Monat als Ausgabe gezählt.</p>
     <input class="field" id="fxName" data-b="fx" data-f="name" value="${esc(d.name)}" placeholder="z. B. Handyvertrag" autocomplete="off" style="margin:10px 0">
     <input class="field" data-b="fx" data-f="amount" value="${esc(d.amount)}" inputmode="decimal" placeholder="Betrag pro Monat, z. B. 19,99" autocomplete="off" style="margin-bottom:10px">
-    <div class="seg" style="margin-bottom:16px">${Object.entries(AREAS).map(([k, a]) => `<button class="${d.area === k ? 'on' : ''}" data-a="fx-area" data-id="${k}">${a.name}</button>`).join('')}</div>
+    <div class="seg" style="margin-bottom:16px">${Object.keys(AREAS).map(k => `<button class="${d.area === k ? 'on' : ''}" data-a="fx-area" data-id="${k}">${esc(aName(k))}</button>`).join('')}</div>
     <button class="btn" data-a="fx-save">${I.plus}Hinzufügen</button>`; } });
 }
 async function exportXlsx(){
@@ -1394,16 +1716,16 @@ async function exportXlsx(){
   const X = window.XLSX, wb = X.utils.book_new();
   const months = [...new Set([...S.fin.map(e => e.date.slice(0, 7)), mkey(new Date())])].sort();
   const ov = [['Monat', 'Bereich', 'Einnahmen €', 'Ausgaben €', 'Saldo €']];
-  months.forEach(mk => { Object.keys(AREAS).forEach(k => { const x = finMonth(mk, k); ov.push([mlabel(mk), AREAS[k].name, r2(x.inc), r2(x.out), r2(x.saldo)]); });
+  months.forEach(mk => { Object.keys(AREAS).forEach(k => { const x = finMonth(mk, k); ov.push([mlabel(mk), aName(k), r2(x.inc), r2(x.out), r2(x.saldo)]); });
     const t = finMonth(mk); ov.push([mlabel(mk), 'GESAMT', r2(t.inc), r2(t.out), r2(t.saldo)]); ov.push([]); });
   const ws1 = X.utils.aoa_to_sheet(ov); ws1['!cols'] = [{ wch:18 }, { wch:14 }, { wch:14 }, { wch:14 }, { wch:12 }];
-  const bk = [['Datum', 'Art', 'Bereich', 'Kategorie', 'Notiz', 'Betrag €']].concat([...S.fin].sort((a,b) => a.date.localeCompare(b.date))
-    .map(e => [kdate(e.date), e.type === 'in' ? 'Einnahme' : 'Ausgabe', AREAS[e.area].name, e.cat, e.note || '', e.type === 'in' ? e.amount : -e.amount]));
-  const ws2 = X.utils.aoa_to_sheet(bk, { cellDates:true }); ws2['!cols'] = [{ wch:12 }, { wch:10 }, { wch:12 }, { wch:14 }, { wch:28 }, { wch:11 }];
-  if (bk.length > 1) ws2['!autofilter'] = { ref:`A1:F${bk.length}` };
-  const fx = [['Name', 'Bereich', 'Betrag pro Monat €', 'Seit']].concat(S.fixed.map(f => [f.name, AREAS[f.area].name, f.amount, f.from ? mlabel(f.from) : '']));
+  const bk = [['Datum', 'Art', 'Bereich', 'Kategorie', 'Notiz', 'Stunden', 'Betrag €']].concat([...S.fin].sort((a,b) => a.date.localeCompare(b.date))
+    .map(e => [kdate(e.date), e.type === 'in' ? 'Einnahme' : 'Ausgabe', aName(e.area), e.cat, e.note || '', e.hours || '', e.type === 'in' ? e.amount : -e.amount]));
+  const ws2 = X.utils.aoa_to_sheet(bk, { cellDates:true }); ws2['!cols'] = [{ wch:12 }, { wch:10 }, { wch:14 }, { wch:14 }, { wch:28 }, { wch:8 }, { wch:11 }];
+  if (bk.length > 1) ws2['!autofilter'] = { ref:`A1:G${bk.length}` };
+  const fx = [['Name', 'Bereich', 'Betrag pro Monat €', 'Seit']].concat(S.fixed.map(f => [f.name, aName(f.area), f.amount, f.from ? mlabel(f.from) : '']));
   const ws3 = X.utils.aoa_to_sheet(fx); ws3['!cols'] = [{ wch:22 }, { wch:12 }, { wch:18 }, { wch:16 }];
-  [ws1, ws2, ws3].forEach(ws => { Object.keys(ws).forEach(k => { const c = ws[k]; if (c && c.t === 'n' && !/^[A]/.test(k)) c.z = '#,##0.00 "€"'; if (c && c.t === 'd') c.z = 'dd.mm.yyyy'; }); });
+  [ws1, ws2, ws3].forEach(ws => { Object.keys(ws).forEach(k => { const c = ws[k]; if (c && c.t === 'n' && !/^[AF]\d/.test(k)) c.z = '#,##0.00 "€"'; if (c && c.t === 'd') c.z = 'dd.mm.yyyy'; }); });
   X.utils.book_append_sheet(wb, ws1, 'Übersicht'); X.utils.book_append_sheet(wb, ws2, 'Buchungen'); X.utils.book_append_sheet(wb, ws3, 'Fixkosten');
   const name = `NYX Finanzen ${dkey()}.xlsx`, buf = X.write(wb, { bookType:'xlsx', type:'array', cellDates:true });
   const blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -1416,6 +1738,11 @@ function settingsSheet(){
     <input class="field" data-b="name" value="${esc(S.name)}" autocomplete="off">
     <span class="lbl">Trainingsziel pro Woche</span>
     <div class="stepper"><button data-a="goal" data-id="-1">−</button><b>${S.weekGoal} Trainings</b><button data-a="goal" data-id="1">+</button></div>
+    <span class="lbl">E-Mail</span>
+    <input class="field" type="email" inputmode="email" data-change="email" value="${esc(S.email)}" placeholder="du@gmail.com" autocomplete="email" autocapitalize="off" spellcheck="false">
+    ${isGmail(S.email) ? `<span class="lbl">Gmail-Verbindung (optional)</span>
+    <input class="field" data-change="gcid" value="${esc(ls.get(GCID))}" placeholder="Google Client-ID …apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="hint">Damit deine neuesten E-Mails direkt auf Home erscheinen (nur lesen). Die Client-ID richtest du einmal in der Google Cloud Console ein. ${gTok() ? '<b style="color:#a7f3d0">Verbunden.</b> <a href="#" data-a="mail-off">Trennen</a>' : ls.get(GCID) ? '<a href="#" data-a="mail-connect">Jetzt verbinden</a>' : ''}</p>` : ''}
     <span class="lbl">Trinkziel pro Tag</span>
     <div class="stepper"><button data-a="wgoal" data-id="-1">−</button><b>${S.waterGoal} Gläser</b><button data-a="wgoal" data-id="1">+</button></div>
     <span class="lbl">Preis pro Haarschnitt (für „+ Schnitt“)</span>
@@ -1428,7 +1755,7 @@ function settingsSheet(){
     <button class="btn ghost" data-a="import">Backup laden</button>
     <input type="file" id="impFile" accept="application/json,.json" hidden>
     <div style="margin-top:18px"><button class="txtbtn danger" data-a="reset">Alles zurücksetzen</button></div>
-    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 4.0</p>`; } });
+    <p class="sh-s" style="text-align:center;margin-top:8px">NYX 5.0</p>`; } });
 }
 
 /* =================== Aktionen =================== */
@@ -1455,11 +1782,16 @@ const A = {
   },
   'todo-o': id => todoSheet(id),
   'todo-p': (id, el) => { const t = S.todos.find(x => x.id === id); t.project = el.dataset.p || null; save(); refresh(); },
-  'fin-new': id => finSheet(null, id),
+  'fin-new': (id, el) => finSheet(null, id, el.dataset.area),
+  'area-o': id => areaView(id),
+  'area-edit': id => areaEdit(id),
+  'alogo-pick': id => pickImage(url => { S.areaCfg[id] = { ...acfg(id), logo:url }; save(); refresh(); toast('Logo gespeichert', 'image'); }),
+  'alogo-rm': id => { S.areaCfg[id] = { ...acfg(id), logo:'' }; save(); refresh(); },
+  budget: id => { S.budget = Math.max(0, S.budget + +id); save(); haptic(); refresh(); },
   'fin-o': id => finSheet(id),
   'fin-m': id => { const [y, m] = (ui.finMonth || mkey(new Date())).split('-').map(Number); ui.finMonth = mkey(new Date(y, m - 1 + +id, 1)); haptic(); renderView(false); },
   'fin-area': id => { ui.finArea = ui.finArea === id ? '' : id; haptic(); renderView(false); },
-  'fin-cut': () => { S.fin.push({ id:uid(), type:'in', area:'friseur', cat:'Haarschnitt', amount:S.cutPrice, note:'', date:dkey(), created:Date.now() }); save(); haptic(); toast(`Haarschnitt +${eur(S.cutPrice)}`, 'scissors'); renderView(false); },
+  'fin-cut': () => { S.fin.push({ id:uid(), type:'in', area:'friseur', cat:'Haarschnitt', amount:S.cutPrice, note:'', date:dkey(), created:Date.now() }); save(); haptic(); toast(`Haarschnitt +${eur(S.cutPrice)}`, 'scissors'); refresh(); },
   'fd-type': id => { const d = ui.finDraft; d.type = id; d.cat = AREAS[d.area][id][0]; refresh(); },
   'fd-area': id => { const d = ui.finDraft; d.area = id; d.cat = AREAS[id][d.type][0]; refresh(); },
   'fd-cat': id => { ui.finDraft.cat = id; refresh(); },
@@ -1467,15 +1799,16 @@ const A = {
     const d = ui.finDraft, amt = Math.abs(num(d.amount));
     if (!amt) { nudge($('#finAmt')); return; }
     const e = { id:d.id || uid(), type:d.type, area:d.area, cat:d.cat, amount:Math.round(amt * 100) / 100, note:(d.note || '').trim(), date:d.date || dkey(), created:d.created || Date.now() };
+    const hrs = num(d.hours); if (d.area === 'bella' && d.type === 'in' && hrs > 0) e.hours = hrs;
     const i = S.fin.findIndex(x => x.id === e.id); i >= 0 ? (S.fin[i] = e) : S.fin.push(e);
-    save(); haptic(); closeSheet(); toast(`${e.type === 'in' ? 'Einnahme' : 'Ausgabe'} ${eur(e.amount)} gespeichert`, e.type === 'in' ? 'arrowDown' : 'arrowUp');
+    save(); haptic(); closeSheet(); sheets.forEach(paint); toast(`${e.type === 'in' ? 'Einnahme' : 'Ausgabe'} ${eur(e.amount)} gespeichert`, e.type === 'in' ? 'arrowDown' : 'arrowUp');
   },
-  'fin-del': (id, el) => { if (!armed(el, 'Nochmal tippen zum Löschen')) return; S.fin = S.fin.filter(e => e.id !== id); save(); closeSheet(); toast('Buchung gelöscht'); },
-  'fix-new': () => fixSheet(),
+  'fin-del': (id, el) => { if (!armed(el, 'Nochmal tippen zum Löschen')) return; S.fin = S.fin.filter(e => e.id !== id); save(); closeSheet(); sheets.forEach(paint); toast('Buchung gelöscht'); },
+  'fix-new': (id, el) => fixSheet(el.dataset.area),
   'fx-area': id => { ui.fixDraft.area = id; refresh(); },
   'fx-save': () => { const d = ui.fixDraft, a = Math.abs(num(d.amount)); if (!d.name.trim()) { nudge($('#fxName')); return; } if (!a) return toast('Betrag fehlt', 'x');
-    S.fixed.push({ id:uid(), name:d.name.trim(), amount:Math.round(a * 100) / 100, area:d.area, from:mkey(new Date()) }); save(); closeSheet(); toast('Fixkosten hinzugefügt', 'repeat'); },
-  'fix-del': (id, el) => { if (!armed(el)) return; S.fixed = S.fixed.filter(f => f.id !== id); save(); renderView(false); },
+    S.fixed.push({ id:uid(), name:d.name.trim(), amount:Math.round(a * 100) / 100, area:d.area, from:mkey(new Date()) }); save(); closeSheet(); sheets.forEach(paint); toast('Fixkosten hinzugefügt', 'repeat'); },
+  'fix-del': (id, el) => { if (!armed(el)) return; S.fixed = S.fixed.filter(f => f.id !== id); save(); refresh(); },
   'fin-export': () => exportXlsx().catch(() => {}),
   cutp: id => { S.cutPrice = Math.max(1, S.cutPrice + +id); save(); refresh(); },
   'todo-day': (id, el) => { const t = S.todos.find(x => x.id === id); t.date = el.dataset.d || ''; if (!t.date) t.time = ''; save(); haptic(); refresh(); },
@@ -1499,6 +1832,15 @@ const A = {
     refresh();
   },
   'supp-edit': () => suppSheet(false),
+  'tasks-v': () => tasksView(),
+  'mail-save': () => { const v = $('#mailIn').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { nudge($('#mailIn')); return; } S.email = v; save(); renderView(false); toast('E-Mail gespeichert', 'mail'); },
+  'mail-connect': () => gmailConnect(),
+  'mail-refresh': () => { mailLoad(true); toast('Postfach wird aktualisiert', 'refresh'); },
+  'mail-all': () => mailSheet(),
+  'mail-off': () => { ls.set(GTOK, ''); ls.set(GMAIL, ''); MAIL = null; refresh(); toast('Gmail getrennt'); },
+  'water-v': () => waterView(),
+  'supp-v': () => suppView(),
+  'go-cal': () => { while (sheets.length) closeSheet(); go('cal'); },
   'supp-new': () => suppSheet(true),
   'supp-time': id => { ui.newTime = id; const n = $('#sName').value, d = $('#sDose').value; refresh(); $('#sName').value = n; $('#sDose').value = d; },
   'supp-add': () => {
@@ -1549,7 +1891,8 @@ const A = {
   'proj-edit': id => projSheet(id),
   'plink-add': id => { proj(id).links.push({ label:'', url:'' }); save(); refresh(); setTimeout(() => { const n = document.querySelectorAll('.sheet .lrow input[data-f=label]'); n.length && n[n.length - 1].focus(); }, 30); },
   'plink-rm': (id, el) => { proj(id).links.splice(+el.dataset.i, 1); save(); refresh(); },
-  'logo-pick': id => {
+  'logo-pick': id => pickImage(url => { proj(id).logo = url; save(); refresh(); toast('Logo gespeichert', 'image'); }),
+  'logo-pick-old': id => {
     const f = $('#logoFile'); f.value = '';
     f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader();
       r.onload = () => { const img = new Image(); img.onload = () => {
@@ -1562,8 +1905,8 @@ const A = {
     f.click();
   },
   'logo-rm': id => { proj(id).logo = ''; save(); refresh(); },
-  'water-add': () => { const n = waterN(); S.water = { d:dkey(), n:Math.min(n + 1, S.waterGoal * 2) }; save(); haptic(); if (n + 1 === S.waterGoal) toast('Trinkziel erreicht', 'drop'); refresh(); },
-  'water-set': id => { const n = waterN(), v = +id; S.water = { d:dkey(), n: v === n ? v - 1 : v }; save(); haptic(); if (v === S.waterGoal && n < v) toast('Trinkziel erreicht', 'drop'); refresh(); },
+  'water-add': () => { const n = waterN(); setWater(Math.min(n + 1, S.waterGoal * 2)); save(); haptic(); if (n + 1 === S.waterGoal) toast('Trinkziel erreicht', 'drop'); refresh(); },
+  'water-set': id => { const n = waterN(), v = +id; setWater(v === n ? v - 1 : v); save(); haptic(); if (v === S.waterGoal && n < v) toast('Trinkziel erreicht', 'drop'); refresh(); },
   wgoal: id => { S.waterGoal = Math.min(16, Math.max(4, S.waterGoal + +id)); save(); refresh(); },
   'proj-add': () => {
     const p = { id:uid(), name:'Neues Projekt', color:PCOLORS[S.projects.length % PCOLORS.length], status:'aktiv', next:'', notes:'', link:'', repo:'', logo:'', deadline:'', links:[] };
@@ -1608,6 +1951,7 @@ const B = {
   tododt: t => { const x = S.todos.find(y => y.id === t.dataset.id); if (x) { x[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
   proj: t => { const p = proj(t.dataset.id); if (p) { p[t.dataset.f] = t.dataset.f === 'repo' ? t.value.trim() : t.value; saveSoon(); if (t.dataset.f !== 'repo') renderView(false); } },
   fd: t => { if (ui.finDraft) ui.finDraft[t.dataset.f] = t.value; },
+  acfg: t => { S.areaCfg[t.dataset.id] = { ...acfg(t.dataset.id), name:t.value }; saveSoon(); renderView(false); },
   fx: t => { if (ui.fixDraft) ui.fixDraft[t.dataset.f] = t.value; },
   plink: t => { const p = proj(t.dataset.id), l = p && p.links[+t.dataset.i]; if (l) { l[t.dataset.f] = t.value.trim(); saveSoon(); } },
   day: t => { const d = pday(t.dataset.id); if (d) { d[t.dataset.f] = t.value; saveSoon(); renderView(false); } },
@@ -1624,6 +1968,8 @@ document.addEventListener('change', e => {
     if (kg > 0 && (!last || last.kg !== kg)) { if (last && last.d === dkey()) last.kg = kg; else ex.hist.push({ d:dkey(), kg }); save(); }
   }
   if (t.dataset.change === 'repo') { const p = proj(t.dataset.id); p.repo = normRepo(t.value); save(); refresh(); }
+  if (t.dataset.change === 'email') { S.email = t.value.trim(); save(); refresh(); toast(S.email ? 'E-Mail gespeichert' : 'E-Mail entfernt', 'mail'); }
+  if (t.dataset.change === 'gcid') { ls.set(GCID, t.value.trim()); refresh(); toast(t.value.trim() ? 'Client-ID gespeichert' : 'Client-ID entfernt'); }
   if (t.dataset.change === 'ghtoken') {
     try { const v = t.value.trim(); v ? localStorage.setItem(GHT, v) : localStorage.removeItem(GHT); } catch(err){}
     delete GH._cs; Object.keys(GH).forEach(k => { if (GH[k] && !GH[k].ok) delete GH[k]; }); saveGH();
@@ -1638,6 +1984,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !s
 if (/[?&]dev\b/.test(location.search)) document.documentElement.classList.add('dev');
 $('#gateUrl').textContent = location.host + location.pathname.replace(/index\.html$/, '');
 go('home');
+if (window.__mailFresh) { toast('Gmail verbunden', 'mail'); mailLoad(true); }
+if (window.__mailErr) toast('Gmail-Verbindung abgebrochen', 'x');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
