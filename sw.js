@@ -1,9 +1,9 @@
 // NYX service worker: online immer frisch, offline aus dem Cache.
-const CACHE = 'nyx-v5';
+const CACHE = 'nyx-v6';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
-  './logos/bella-pizza.png', './logos/humanity-bridge.png', './logos/webzo-systems.png', './logos/parlix.png'
+  './logos/bella-pizza.png', './logos/humanity-bridge.png', './logos/webzo-systems.png', './logos/parlix.png', './logos/noire-barber.png'
 ];
 
 self.addEventListener('install', e => {

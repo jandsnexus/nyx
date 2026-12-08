@@ -413,7 +413,7 @@ svg{display:block}
 .area-ico svg{width:20px;height:20px}
 .area-ico img{width:42px;height:42px;border-radius:13px;object-fit:cover}
 .area .tx{flex:1;min-width:0}
-.area .tx b{display:block;font-size:16px;font-weight:500;white-space:nowrap}
+.area .tx b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .area .tx small{white-space:nowrap}
 .area .tx small{font-size:12.5px;color:var(--mute)}
 .area .sum{text-align:right;font-variant-numeric:tabular-nums;flex:none}
@@ -803,7 +803,7 @@ function waterRow(){
 
 /* Finanzen */
 const AREAS = {
-  friseur:{ name:'Friseur', color:'#f472b6', icon:'scissors', in:['Haarschnitt','Bart','Trinkgeld','Sonstiges'], out:['Material','Werkzeug','Sonstiges'] },
+  friseur:{ name:'Noiré Barber Studio', color:'#e9d5ff', icon:'scissors', logo:'logos/noire-barber.png', in:['Haarschnitt','Bart','Trinkgeld','Sonstiges'], out:['Material','Werkzeug','Sonstiges'] },
   bella:{ name:'Bella Pizza', color:'#fb7185', logo:'logos/bella-pizza.png', in:['Lohn','Trinkgeld','Bonus','Sonstiges'], out:['Fahrtkosten','Sonstiges'] },
   privat:{ name:'Privat', color:'#a78bfa', icon:'wallet', in:['Geschenk','Verkauf','Sonstiges'], out:['Essen','Kleidung','Abo','Handy','Transport','Gym','Freizeit','Projekte','Sonstiges'] },
 };
